@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>an.ipynb · Portafolio de Ana Carolina Henao</title>
+<meta name="description" content="Portafolio de Ana Carolina Henao Villota: desarrolladora Full Stack, datos e inteligencia artificial.">
+<meta property="og:title" content="Ana Carolina Henao · Portafolio">
+<meta property="og:description" content="Desarrolladora Full Stack | Administración de Sistemas Informáticos. Proyectos, stack y contacto.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+*{box-sizing:border-box}
+a{color:var(--accent)}a:hover{opacity:.85}
+button{font-family:inherit;cursor:pointer}
+.btn,.chip,.cell,.card,.navlink{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease,opacity .18s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:500;font-size:15px;letter-spacing:.02em;text-decoration:none;border:1px solid var(--fillb)}
+.btn:hover{background:var(--hov)!important;opacity:1}
+.chip{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500}
+.chip:hover{border-color:var(--fillb)}
+.cell{aspect-ratio:1/1;min-height:60px;border-radius:12px;border:1.5px solid var(--line);background:var(--code);display:flex;align-items:center;justify-content:center;padding:0}
+.cell:hover{border-color:var(--pink);transform:scale(1.04)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:16px}
+.card:hover{transform:translateY(-3px);border-color:var(--fillb);box-shadow:0 10px 30px rgba(183,139,253,.14)}
+.navlink{color:var(--muted);text-decoration:none;padding:6px 2px}
+.navlink:hover{color:var(--accent)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.cmd{min-height:34px;padding:0 10px;border:1px dashed var(--line);border-radius:6px;background:transparent;color:var(--accent);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px}
+.cmd:hover{color:var(--pink);border-color:var(--pink)}
+.term input:focus{outline:none;box-shadow:inset 0 -2px 0 var(--pink)}
+.car{display:flex;flex-direction:column;gap:18px;padding:2px}
+.ill{display:block;width:100%;height:100%;min-height:320px;max-height:400px;object-fit:cover;animation:illGlow 5s ease-in-out infinite}
+@keyframes illGlow{0%,100%{filter:brightness(.95) saturate(1)}50%{filter:brightness(1.18) saturate(1.25)}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#7cf3ff;box-shadow:0 0 12px 4px rgba(124,243,255,.7);animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+.il-svg{display:block;width:100%;height:auto;max-height:380px;filter:drop-shadow(0 0 9px rgba(183,139,253,.35))}
+.px{transition:transform .25s ease-out;transform:translate(calc(var(--mx,0) * 12px),calc(var(--my,0) * 9px))}
+.flt{animation:flt 6s ease-in-out infinite}@keyframes flt{50%{transform:translateY(-7px)}}
+.dsh{stroke-dasharray:5 7;animation:dsh 1.1s linear infinite}@keyframes dsh{to{stroke-dashoffset:-24}}
+.pk{animation:trv 2.6s linear infinite;opacity:0}@keyframes trv{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.ty{transform-box:fill-box;transform-origin:left center;animation:ty 5s ease-in-out infinite}@keyframes ty{0%{transform:scaleX(0)}45%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.gbar{transform-box:fill-box;transform-origin:bottom center;animation:gbar 3.4s ease-in-out infinite}@keyframes gbar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+.gat{animation:gat 6s ease-in-out infinite}@keyframes gat{0%,12%{transform:translate(var(--dx),var(--dy))}50%,88%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 1.6s steps(2,start) infinite}@keyframes blink{50%{opacity:.15}}
+.sc{transform-box:fill-box;transform-origin:center}
+.pulse2{transform-box:fill-box;transform-origin:center;animation:pls 2.4s ease-in-out infinite}@keyframes pls{50%{transform:scale(1.08)}}
+.bub{animation:bub 6s ease-in-out infinite}@keyframes bub{0%,8%{opacity:0;transform:scale(.7)}18%,42%{opacity:1;transform:scale(1)}52%,100%{opacity:0;transform:scale(.7)}}
+.scan{animation:scan 5s ease-in-out infinite}@keyframes scan{0%,100%{transform:translate(-26px,4px)}50%{transform:translate(14px,-10px)}}
+.up{animation:up 2.2s ease-in-out infinite}@keyframes up{0%{transform:translateY(8px);opacity:.25}50%{opacity:1}100%{transform:translateY(-8px);opacity:.25}}
+.prg{transform-box:fill-box;transform-origin:left center;animation:prg 4s ease-in-out infinite}@keyframes prg{0%{transform:scaleX(.1)}80%,100%{transform:scaleX(1)}}
+.tw{animation:twinkle 3s ease-in-out infinite}
+.gx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:860px){.gx{grid-template-columns:1fr}.gx aside{border-left:0!important;border-top:2px solid var(--line)}}
+.slide{width:min(100%,640px);align-self:flex-start}
+.slide:nth-child(even){align-self:flex-end}
+.carh{scrollbar-width:none;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:stretch}
+.stackp .slide,.stackp .slide:nth-child(even){width:100%;align-self:stretch;box-sizing:border-box;flex:1 1 auto;align-content:center}
+.carh::-webkit-scrollbar{display:none}
+.carh .slide,.carh .slide:nth-child(even){flex:0 0 100%;width:100%;align-self:stretch;scroll-snap-align:start;box-sizing:border-box}
+.intro{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;animation:introOut .55s ease 2.75s both}
+.il{opacity:0;transform:translateX(-10px);animation:lineIn .4s ease both}
+.bar{height:100%;width:0;background:var(--fill);animation:fill 2.5s cubic-bezier(.4,0,.2,1) .1s forwards}
+@keyframes lineIn{to{opacity:1;transform:none}}
+@keyframes fill{to{width:100%}}
+@keyframes introOut{from{opacity:1}to{opacity:0;visibility:hidden;pointer-events:none}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px;align-items:stretch}
+.col{display:flex;flex-direction:column}
+.duo2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media (max-width:900px){.duo2{grid-template-columns:1fr}}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+#top,div[style*="position:sticky"]>div{max-width:1920px!important;margin-left:auto!important;margin-right:auto!important}
+#top{padding-left:clamp(22px,5vw,96px)!important;padding-right:clamp(22px,5vw,96px)!important}
+div[style*="position:sticky"]>div{padding-left:clamp(22px,5vw,96px)!important;padding-right:clamp(22px,5vw,96px)!important}
+@media (min-width:1100px){#top{gap:28px!important}}
+@media (max-width:900px){
+  #top section[style*="min-height:min(72vh"]{min-height:0!important;padding-top:12px!important;gap:22px!important}
+  .gx{min-height:0}
+}
+@media (max-width:760px){
+  div[style*="position:sticky"]>div{flex-wrap:nowrap!important;gap:10px!important}
+  div[style*="position:sticky"] nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  div[style*="position:sticky"] nav::-webkit-scrollbar{display:none}
+  div[style*="position:sticky"] nav>*{flex:0 0 auto}
+  .gx aside{padding:16px!important}
+}
+@media (max-width:600px){
+  #top{gap:18px!important}
+  div[style*="position:sticky"] nav{gap:0 12px!important;font-size:13px!important}
+  .term form{flex-wrap:wrap}
+  .term form input{flex:1 1 100%!important;order:3}
+  h2{overflow-wrap:anywhere}
+  p,li{overflow-wrap:break-word}
+  h1{letter-spacing:.02em!important;font-size:clamp(32px,10vw,48px)!important}
+  .btn{padding-left:16px!important;padding-right:16px!important}
+  #top section a.btn{flex:1 1 auto;text-align:center}
+  .card{border-radius:14px}
+  .term .mono[aria-live]{height:min(62vh,420px)!important;font-size:12.5px!important}
+  #contacto>div{border-radius:18px!important}
+  #contacto a.btn{width:100%;box-sizing:border-box;text-align:center}
+  footer{padding:18px!important}
+  .il-svg{max-height:260px}
+}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);transition:border-color .18s ease,background .18s ease}
+.tab:hover{border-color:var(--fillb)}
+.nd{animation:nd 2.4s ease-in-out infinite}
+@keyframes nd{50%{opacity:.35}}
+.col>.card,.col>.fill{flex:1}
+.navlink{box-shadow:inset 0 -2px 0 transparent}
+.navlink:hover{box-shadow:inset 0 -2px 0 var(--accent)}
+.reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:7px;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,193,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,106,193,0)}}
+.pop{animation:pop .28s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.btn:active,.chip:active,.cell:active{transform:scale(.96)}
+.cursor{display:inline-block;width:9px;height:1.05em;background:var(--pink);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor,.reveal,.float,.pulse,.pop,.nd,.ill,.spark,.flt,.dsh,.pk,.ty,.gbar,.draw,.gat,.spin,.blink,.pulse2,.bub,.scan,.up,.prg,.tw{animation:none!important}.pk{opacity:0}.draw{stroke-dashoffset:0}.ty,.gbar,.prg{transform:none}.car{scroll-behavior:auto}.intro{display:none}.btn,.chip,.cell,.card{transition:none}}
+</style>
+</helmet>
+
+<div style="{{t.vars}}; min-height:100vh; background:var(--bg); color:var(--ink); font-family:Lato,system-ui,sans-serif; line-height:1.55">
+
+
+  <!-- INTRO -->
+  <div class="intro" aria-hidden="true">
+    <div class="mono" style="width:min(86vw,440px); font-size:clamp(13px,2.4vw,16px); line-height:2">
+      <div class="il" style="animation-delay:.15s"><span style="color:var(--accent)">&gt;</span> initializing an.ipynb... <span style="color:var(--pink)">✓</span></div>
+      <div class="il" style="animation-delay:.8s"><span style="color:var(--accent)">&gt;</span> loading profile... <span style="color:var(--pink)">✓</span></div>
+      <div class="il" style="animation-delay:1.45s; color:var(--ink); font-weight:700"><span style="color:var(--accent)">&gt;</span> Hola, soy Ana Carolina.</div>
+      <div style="margin-top:14px; height:4px; border-radius:4px; background:var(--line); overflow:hidden"><div class="bar"></div></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div style="position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line)">
+    <div style="max-width:none; margin:0; padding:4px 8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px">
+      <a class="mono" href="#top" style="font-weight:700; font-size:16px; color:var(--ink); text-decoration:none">an<span style="color:var(--pink)">.ipynb</span></a>
+      <nav style="display:flex; flex-wrap:wrap; align-items:center; gap:2px 16px; font-size:14px">
+        <a class="navlink" href="#intereses">Intereses</a>
+        <a class="navlink" href="#experiencia">Stack tecnológico</a>
+        <a class="navlink" href="#proyectos">Proyectos</a>
+        <a class="navlink" href="#juego">Juegos</a>
+        <a class="navlink" href="#contacto">Contacto</a>
+        <a class="navlink" href="https://github.com/AnaCarolina-04" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="chip" onClick="{{toggleLang}}" aria-label="Cambiar idioma">{{ langLabel }}</button>
+        <button class="chip" onClick="{{toggleTheme}}" aria-label="Cambiar entre modo claro y oscuro">{{t.label}}</button>
+      </nav>
+    </div>
+  </div>
+
+  <div id="top" style="max-width:none; margin:0; padding:0 14px 12px; display:grid; gap:22px">
+
+    <!-- HERO -->
+    
+<section class="reveal" style="padding:20px 0 14px; min-height:min(72vh,600px); display:flex; flex-wrap:wrap; gap:32px; align-items:center; justify-content:space-between">
+      <div style="flex:1 1 380px; min-width:0">
+        <div class="mono" style="font-size:13px; color:var(--pink); font-weight:500">@an.ipynb · Manizales, Colombia</div>
+        <h1 style="margin:8px 0 12px; color:var(--accent); font-size:clamp(40px,7.4vw,92px); line-height:1.05; font-weight:300; letter-spacing:.05em; text-transform:uppercase">Ana Carolina Henao Villota</h1>
+        <div class="mono" style="font-size:clamp(17px,2.4vw,26px); min-height:36px; margin-top:6px">rol: "<span style="color:var(--accent)">{{ typed }}</span>"<span class="cursor"></span></div>
+        <div class="mono" style="margin-top:22px; font-size:13px; color:var(--pink); font-weight:700">PERFIL PROFESIONAL</div>
+        <p style="margin:4px 0 0; font-size:clamp(17px,1.9vw,21px); line-height:1.6; color:var(--muted); max-width:780px">Formada en Administración de Sistemas Informáticos en la Universidad Nacional de Colombia, con estudios finalizados y experiencia en el desarrollo de aplicaciones web empresariales utilizando C#/.NET, React y PostgreSQL.</p>
+        <p style="margin:12px 0 0; font-size:clamp(17px,1.9vw,21px); line-height:1.6; color:var(--muted); max-width:780px">Me interesa construir soluciones tecnológicas que integren el desarrollo de software, la computación en la nube y el aprovechamiento estratégico de los datos.</p>
+        <p style="margin:12px 0 0; font-size:clamp(17px,1.9vw,21px); line-height:1.6; color:var(--muted); max-width:780px">Tengo especial interés en la ciencia de datos y la inteligencia artificial, particularmente en el procesamiento del lenguaje natural, las representaciones vectoriales (embeddings) y los sistemas agénticos. Me motiva comprender cómo estas tecnologías pueden transformar la información en conocimiento y contribuir a la solución de problemas reales.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:28px">
+          <a class="btn" href="#contacto" style="background:var(--fill); color:var(--onfill)">Trabajemos juntos</a>
+          <a class="btn" href="#proyectos" style="color:var(--accent); background:transparent; border-color:var(--line)">Explorar proyectos</a>
+          <a class="btn" href="#juego" style="color:var(--accent); background:transparent; border-color:var(--line)">Minijuegos</a>
+          <a class="btn" href="https://github.com/AnaCarolina-04" target="_blank" rel="noopener" style="color:var(--accent); background:transparent; border-color:var(--line)">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="float" style="flex:0 1 440px; width:100%; max-width:460px; margin:0 auto"><div class="card" style="padding:0; overflow:hidden; border:3px solid var(--fillb)">
+        <div class="mono" style="display:flex; align-items:center; gap:7px; padding:9px 12px; border-bottom:1px solid var(--line); font-size:12px; color:var(--muted)">
+          <span style="width:9px; height:9px; border-radius:50%; background:#ff6ac1"></span><span style="width:9px; height:9px; border-radius:50%; background:#b78bfd"></span><span style="width:9px; height:9px; border-radius:50%; background:var(--line)"></span>
+          <span style="margin-left:6px">perfil.jpg</span>
+        </div>
+        <div style="padding:14px 14px 6px">
+          <img src="foto.jpg" alt="Foto de perfil de Ana Carolina Henao" style="display:block; width:100%; aspect-ratio:1/1; object-fit:cover; object-position:72% 40%; border-radius:12px">
+        </div>
+        <div class="mono" style="padding:10px 16px 16px; font-size:13px; line-height:1.9; color:var(--muted)">
+          <div>archivo: <span style="color:var(--ink)">perfil.jpg</span></div>
+          <div>estado: <span style="color:var(--pink)"><span class="pulse"></span>disponible para nuevos proyectos</span></div>
+          <div>ubicación: <span style="color:var(--ink)">Manizales, Colombia</span></div>
+          <div style="margin-top:6px; padding-top:8px; border-top:1px dashed var(--line)"><span style="color:var(--accent)">$</span> <span style="color:var(--ink)">git commit -m</span> <span style="color:var(--pink)">"always learning"</span><span class="cursor"></span></div>
+        </div>
+      </div></div>
+    </section>
+<div class="duo" style="align-items:stretch">
+<section class="reveal col" id="intereses" style="padding:0;">
+      <h2 style="margin:0 0 2px; font-size:20px; font-weight:400; letter-spacing:.16em; text-transform:uppercase">Áreas de interés</h2>
+      <p style="margin:0 0 14px; color:var(--muted)">Exploro diferentes áreas de la tecnología con el propósito de comprender, diseñar y desarrollar soluciones que conecten el software, los datos y la inteligencia artificial.</p>
+      <div class="card" style="padding:0; overflow:hidden; display:flex; flex-direction:column; flex:1 1 auto">
+        <div style="flex:0 0 auto; padding:clamp(18px,3vw,32px); display:grid; gap:14px; align-content:start">
+          <div style="display:flex; flex-wrap:wrap; gap:8px">
+            <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+              <button class="chip" onClick="{{ tb.pick }}" style="{{ tb.style }}">{{ tb.name }}</button>
+            </sc-for>
+          </div>
+          <span class="mono" style="font-size:13px; color:var(--pink); font-weight:700">{{ tabNum }} · {{ tabLabel }}</span>
+          <h3 style="margin:0; font-size:clamp(26px,3.6vw,40px); line-height:1.15">{{ tabTitle }}</h3>
+          <p style="margin:0; color:var(--muted); font-size:clamp(16px,1.6vw,19px); line-height:1.65; max-width:620px">{{ tabText }}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px">
+            <sc-for list="{{tabTags}}" as="tg" hint-placeholder-count="4">
+              <span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:6px; background:var(--code); border:1px solid var(--line)">{{ tg }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1 1 auto; background:var(--code); border-top:2px solid var(--line); position:relative; min-height:300px; display:flex; align-items:center; justify-content:center; padding:22px" onPointerMove="{{ illMove }}" onPointerLeave="{{ illLeave }}">
+          <sc-if value="{{ tab2 }}" hint-placeholder-val="{{ false }}"><svg class="il-svg" viewBox="10 28 570 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Desarrollo web: código que se escribe, solicitudes entre frontend, backend y base de datos"><g class="px"><path d="M165 102 H178 V150 H190" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M130 270 H160 V250 H190" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M410 165 H445" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M495 210 V240" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M485 115 V150" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><g class="flt"><rect x="40" y="60" width="125" height="85" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle cx="54" cy="74" r="3.5" fill="var(--pink)"/><circle cx="67" cy="74" r="3.5" fill="var(--accent)"/><circle cx="80" cy="74" r="3.5" fill="#22d3ee"/><line x1="40" y1="86" x2="165" y2="86" stroke="var(--accent)" stroke-width="2" opacity=".7"/><circle cx="78" cy="108" r="8" fill="var(--pink)"/><path d="M58 135l20-20 12 12 9-9 20 17z" fill="var(--accent)" opacity=".8"/><rect x="112" y="95" width="40" height="5" rx="4" fill="var(--accent)" opacity="1" /><rect x="112" y="108" width="40" height="5" rx="4" fill="var(--accent)" opacity="1" /><rect x="112" y="121" width="30" height="5" rx="4" fill="var(--accent)" opacity="1" /></g><rect x="50" y="230" width="80" height="80" rx="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><g transform="translate(90,270)"><g class="spin"><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(0)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(45)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(90)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(135)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(180)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(225)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(270)"/><rect x="-4" y="-29" width="8" height="11" rx="2" fill="var(--pink)" transform="rotate(315)"/><circle r="22" fill="var(--surface)" stroke="var(--pink)" stroke-width="4"/><circle r="8" fill="none" stroke="var(--pink)" stroke-width="3.5"/></g></g><g class="flt" style="animation-delay:1.5s"><rect x="450" y="45" width="70" height="70" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><path d="M485 63l22 11-22 11-22-11z M463 91l22 11 22-11" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/></g><rect x="445" y="150" width="100" height="60" rx="12" fill="var(--surface)" stroke="var(--pink)" stroke-width="3"/><text x="495" y="188" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="22" text-anchor="middle">&lt;/&gt;</text><path d="M460.0 240 v70 a35.0 9 0 0 0 70 0 v-70" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><ellipse cx="495" cy="240" rx="35.0" ry="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><path d="M460.0 263 a35.0 9 0 0 0 70 0" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M460.0 286 a35.0 9 0 0 0 70 0" fill="none" stroke="var(--accent)" stroke-width="3"/><circle class="blink" style="animation-delay:0.0s" cx="516.0" cy="274" r="3" fill="#22d3ee"/><circle class="blink" style="animation-delay:0.5s" cx="516.0" cy="297" r="3" fill="#22d3ee"/><rect x="190" y="110" width="220" height="160" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><path d="M165 270h270l-14 22H179z" fill="var(--surface)" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/><line x1="190" y1="136" x2="410" y2="136" stroke="var(--accent)" stroke-width="2" opacity=".7"/><circle cx="206" cy="123" r="3.5" fill="var(--pink)"/><circle cx="219" cy="123" r="3.5" fill="var(--accent)"/><circle cx="232" cy="123" r="3.5" fill="#22d3ee"/><rect x="210" y="154" width="150" height="9" rx="4" fill="#22d3ee" opacity="0.9" class="ty" style="animation-delay:0.0s"/><rect x="210" y="174" width="100" height="9" rx="4" fill="var(--accent)" opacity="0.9" class="ty" style="animation-delay:0.35s"/><rect x="210" y="194" width="160" height="9" rx="4" fill="var(--pink)" opacity="0.9" class="ty" style="animation-delay:0.7s"/><rect x="210" y="214" width="80" height="9" rx="4" fill="var(--accent)" opacity="0.9" class="ty" style="animation-delay:1.0499999999999998s"/><rect x="210" y="234" width="120" height="9" rx="4" fill="#22d3ee" opacity="0.9" class="ty" style="animation-delay:1.4s"/><rect class="blink" x="340" y="234" width="8" height="12" fill="var(--pink)"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M165 102 H178 V150 H190');animation-delay:0s;animation-duration:2.4s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M165 102 H178 V150 H190');animation-delay:1.2s;animation-duration:2.4s"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M130 270 H160 V250 H190');animation-delay:0.4s;animation-duration:2s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M410 165 H445');animation-delay:0.6s;animation-duration:1.4s"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M495 210 V240');animation-delay:1s;animation-duration:1.6s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M495 210 V240');animation-delay:1.9s;animation-duration:1.6s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M485 115 V150');animation-delay:0.2s;animation-duration:1.6s"/><path class="tw sc" style="animation-delay:0.4s" d="M30 191l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/><path class="tw sc" style="animation-delay:1.4s" d="M565 276l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/></g></svg></sc-if>
+          <sc-if value="{{ tab3 }}" hint-placeholder-val="{{ false }}"><svg class="il-svg" viewBox="15 20 570 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Migración a la nube: paquetes de datos viajan de los servidores a la nube"><g class="px"><path d="M170 236 C210 236 230 195 250 158" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M520 236 C490 220 425 190 372 150" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M300 160 V230" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M160 90 H252" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><path d="M440 90 H350" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.7"/><g class="pulse2"><g fill="var(--accent)" stroke="var(--accent)" stroke-width="9" stroke-linejoin="round"><circle cx="255" cy="125" r="32"/><circle cx="300" cy="98" r="46"/><circle cx="348" cy="122" r="34"/><rect x="255" y="122" width="93" height="35" rx="17"/></g><g fill="var(--surface)" stroke="none" stroke-width="0" stroke-linejoin="round"><circle cx="255" cy="125" r="32"/><circle cx="300" cy="98" r="46"/><circle cx="348" cy="122" r="34"/><rect x="255" y="122" width="93" height="35" rx="17"/></g></g><g class="up"><path d="M300 74l-26 26h16v28h20v-28h16z" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linejoin="round"/></g><g class="flt" style="animation-delay:.8s"><rect x="40" y="50" width="120" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle cx="54" cy="64" r="3.5" fill="var(--pink)"/><circle cx="67" cy="64" r="3.5" fill="var(--accent)"/><circle cx="80" cy="64" r="3.5" fill="#22d3ee"/><line x1="40" y1="76" x2="160" y2="76" stroke="var(--accent)" stroke-width="2" opacity=".7"/><text x="100" y="110" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="20" text-anchor="middle">&lt;/&gt;</text></g><g class="flt" style="animation-delay:2s"><rect x="440" y="50" width="120" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><path d="M500 64l20 10v22l-20 10-20-10V74z M480 74l20 10 20-10 M500 84v22" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/></g><rect x="40" y="190" width="130" height="42" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle class="blink" style="animation-delay:0.0s" cx="58" cy="211" r="3.5" fill="#22d3ee"/><circle class="blink" style="animation-delay:0.3s" cx="74" cy="211" r="3.5" fill="#22d3ee"/><circle class="blink" style="animation-delay:0.6s" cx="90" cy="211" r="3.5" fill="#22d3ee"/><rect x="110" y="202" width="45" height="5" rx="4" fill="var(--pink)" opacity="1" /><rect x="110" y="213" width="45" height="5" rx="4" fill="var(--pink)" opacity="1" /><rect x="40" y="242" width="130" height="42" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle class="blink" style="animation-delay:0.8999999999999999s" cx="58" cy="263" r="3.5" fill="#22d3ee"/><circle class="blink" style="animation-delay:1.2s" cx="74" cy="263" r="3.5" fill="#22d3ee"/><circle class="blink" style="animation-delay:1.5s" cx="90" cy="263" r="3.5" fill="#22d3ee"/><rect x="110" y="254" width="45" height="5" rx="4" fill="var(--pink)" opacity="1" /><rect x="110" y="265" width="45" height="5" rx="4" fill="var(--pink)" opacity="1" /><rect x="40" y="294" width="130" height="42" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle class="blink" style="animation-delay:1.7999999999999998s" cx="58" cy="315" r="3.5" fill="#22d3ee"/><circle class="blink" style="animation-delay:2.1s" cx="74" cy="315" r="3.5" fill="#22d3ee"/><circle class="blink" style="animation-delay:2.4s" cx="90" cy="315" r="3.5" fill="#22d3ee"/><rect x="110" y="306" width="45" height="5" rx="4" fill="var(--pink)" opacity="1" /><rect x="110" y="317" width="45" height="5" rx="4" fill="var(--pink)" opacity="1" /><path d="M485.0 236 v70 a35.0 9 0 0 0 70 0 v-70" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><ellipse cx="520" cy="236" rx="35.0" ry="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><path d="M485.0 259 a35.0 9 0 0 0 70 0" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M485.0 282 a35.0 9 0 0 0 70 0" fill="none" stroke="var(--accent)" stroke-width="3"/><circle class="blink" style="animation-delay:0.0s" cx="541.0" cy="270" r="3" fill="#22d3ee"/><circle class="blink" style="animation-delay:0.5s" cx="541.0" cy="293" r="3" fill="#22d3ee"/><rect x="235" y="230" width="130" height="95" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle cx="250" cy="244" r="3.5" fill="var(--pink)"/><circle cx="263" cy="244" r="3.5" fill="var(--accent)"/><circle cx="276" cy="244" r="3.5" fill="#22d3ee"/><rect x="255" y="296" width="90" height="10" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/><rect class="prg" x="257" y="298" width="86" height="6" rx="3" fill="var(--pink)"/><path d="M300 258v24m-8-8 8 8 8-8" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round" class="up"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M170 236 C210 236 230 195 250 158');animation-delay:0s;animation-duration:2.4s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M170 236 C210 236 230 195 250 158');animation-delay:1.2s;animation-duration:2.4s"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M520 236 C490 220 425 190 372 150');animation-delay:0.7s;animation-duration:2.4s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M520 236 C490 220 425 190 372 150');animation-delay:1.9s;animation-duration:2.4s"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M300 160 V230');animation-delay:0.4s;animation-duration:1.8s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M300 160 V230');animation-delay:1.3s;animation-duration:1.8s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M160 90 H252');animation-delay:0.5s;animation-duration:1.8s"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M440 90 H350');animation-delay:1s;animation-duration:1.8s"/><path class="tw sc" style="animation-delay:0.2s" d="M30 161l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/><path class="tw sc" style="animation-delay:1.6s" d="M578 191l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/></g></svg></sc-if>
+          <sc-if value="{{ tab1 }}" hint-placeholder-val="{{ false }}"><svg class="il-svg" viewBox="15 22 590 316" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ciencia de datos: gráficos que cambian, puntos que forman grupos y tendencias"><g class="px"><g class="flt"><rect x="40" y="105" width="95" height="95" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><path d="M40 138h95M40 168h95M72 105v95M104 105v95" stroke="var(--accent)" stroke-width="2.5"/></g><g class="spin"><circle cx="110" cy="62" r="24" fill="none" stroke="var(--accent)" stroke-width="10.1" stroke-dasharray="13.2 10.8"/><circle cx="110" cy="62" r="14.9" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle cx="110" cy="62" r="6.0" fill="none" stroke="var(--accent)" stroke-width="3"/></g><rect x="165" y="90" width="270" height="175" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><path d="M135 265h330l-14 22H149z" fill="var(--surface)" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/><path d="M185 112v62h120" fill="none" stroke="var(--accent)" stroke-width="2.5" opacity=".7"/><path pathLength="1" class="draw" d="M190 160 l25-14 22 8 28-30 32 -14" fill="none" stroke="var(--pink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="195" y="205" width="18" height="40" rx="3" fill="var(--accent)" opacity="0.9" class="gbar" style="animation-delay:0.0s"/><rect x="222" y="183" width="18" height="62" rx="3" fill="var(--accent)" opacity="0.9" class="gbar" style="animation-delay:0.45s"/><rect x="249" y="165" width="18" height="80" rx="3" fill="var(--accent)" opacity="0.9" class="gbar" style="animation-delay:0.9s"/><rect x="276" y="187" width="18" height="58" rx="3" fill="var(--pink)" opacity="0.9" class="gbar" style="animation-delay:1.35s"/><line x1="188" y1="246" x2="300" y2="246" stroke="var(--accent)" stroke-width="2.5"/><circle cx="375" cy="150" r="30" fill="none" stroke="var(--accent)" stroke-width="13" opacity=".5"/><g class="spin" style="animation-duration:6s"><circle cx="375" cy="150" r="30" fill="none" stroke="var(--pink)" stroke-width="13" stroke-dasharray="70 120"/></g><circle cx="335" cy="198" r="4" fill="#22d3ee" class="blink" style="animation-delay:0.0s"/><rect x="348" y="195" width="70" height="6" rx="3" fill="var(--accent)" opacity="0.8" /><circle cx="335" cy="216" r="4" fill="#22d3ee" class="blink" style="animation-delay:0.4s"/><rect x="348" y="213" width="70" height="6" rx="3" fill="var(--accent)" opacity="0.8" /><circle cx="335" cy="234" r="4" fill="#22d3ee" class="blink" style="animation-delay:0.8s"/><rect x="348" y="231" width="70" height="6" rx="3" fill="var(--accent)" opacity="0.8" /><g class="flt" style="animation-delay:1s"><rect x="448" y="45" width="130" height="105" rx="10" fill="var(--surface)" stroke="var(--pink)" stroke-width="3"/><line x1="465" y1="62" x2="465" y2="132" stroke="var(--accent)" stroke-width="2.5"/><line x1="465" y1="132" x2="565" y2="132" stroke="var(--accent)" stroke-width="2.5"/><circle class="gat" style="--dx:-30px;--dy:20px;animation-delay:0.0s" cx="490" cy="85" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:24px;--dy:-30px;animation-delay:0.08s" cx="505" cy="100" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:40px;--dy:10px;animation-delay:0.16s" cx="485" cy="110" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:-20px;--dy:-24px;animation-delay:0.24s" cx="510" cy="80" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:-40px;--dy:40px;animation-delay:0.32s" cx="540" cy="70" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:20px;--dy:50px;animation-delay:0.4s" cx="555" cy="88" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:-30px;--dy:-10px;animation-delay:0.48s" cx="535" cy="100" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:-60px;--dy:20px;animation-delay:0.56s" cx="558" cy="112" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:-24px;--dy:-60px;animation-delay:0.64s" cx="520" cy="120" r="5.5" fill="var(--accent)"/><circle class="gat" style="--dx:40px;--dy:-40px;animation-delay:0.72s" cx="540" cy="125" r="5.5" fill="var(--accent)"/></g><g><path d="M63.0 235 v70 a32.0 9.0 0 0 0 64 0 v-70" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><ellipse cx="95" cy="235" rx="32.0" ry="9.0" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><path d="M63.0 258 a32.0 9.0 0 0 0 64 0" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M63.0 281 a32.0 9.0 0 0 0 64 0" fill="none" stroke="var(--accent)" stroke-width="3"/><circle class="blink" style="animation-delay:0.0s" cx="113.0" cy="268" r="3" fill="#22d3ee"/><circle class="blink" style="animation-delay:0.5s" cx="113.0" cy="291" r="3" fill="#22d3ee"/></g><g class="scan"><circle cx="405" cy="228" r="34" fill="var(--surface)" fill-opacity=".85" stroke="var(--accent)" stroke-width="5"/><path d="M430 254l30 32" stroke="var(--pink)" stroke-width="9" stroke-linecap="round"/><rect x="392" y="228" width="9" height="24" rx="2" fill="var(--accent)" opacity="1" /><rect x="406" y="216" width="9" height="36" rx="2" fill="var(--pink)" opacity="1" /><rect x="420" y="236" width="9" height="16" rx="2" fill="var(--accent)" opacity="1" /></g><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M135 255 C150 255 150 230 165 230');animation-delay:0s;animation-duration:1.8s"/><path class="tw sc" style="animation-delay:0s" d="M250 51l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/><path class="tw sc" style="animation-delay:1.2s" d="M580 201l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/><path class="tw sc" style="animation-delay:2s" d="M30 291l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/></g></svg></sc-if>
+          <sc-if value="{{ tabAI }}" hint-placeholder-val="{{ false }}"><svg class="il-svg" viewBox="18 24 590 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Inteligencia artificial: red neuronal, agentes que se envían mensajes y vectores que se agrupan"><g class="px"><path d="M215 125L300 105" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 125L300 160" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 125L300 215" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 125L300 270" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 185L300 105" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 185L300 160" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 185L300 215" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 185L300 270" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 245L300 105" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 245L300 160" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 245L300 215" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M215 245L300 270" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 105L385 150" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 105L385 235" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 160L385 150" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 160L385 235" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 215L385 150" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 215L385 235" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 270L385 150" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><path d="M300 270L385 235" stroke="var(--accent)" stroke-width="1.8" class="dsh" opacity=".45" fill="none"/><circle class="pulse2" style="animation-delay:0.0s" cx="215" cy="125" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:0.25s" cx="215" cy="185" r="12" fill="var(--surface)" stroke="var(--pink)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:0.5s" cx="215" cy="245" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:0.75s" cx="300" cy="105" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:1.0s" cx="300" cy="160" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:1.25s" cx="300" cy="215" r="12" fill="var(--surface)" stroke="var(--pink)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:1.5s" cx="300" cy="270" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:1.75s" cx="385" cy="150" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle class="pulse2" style="animation-delay:2.0s" cx="385" cy="235" r="12" fill="var(--surface)" stroke="var(--pink)" stroke-width="3.5"/><circle class="pk" r="4" fill="var(--pink)" style="offset-path:path('M215 125L300 160');animation-delay:0.0s;animation-duration:2.2s"/><circle class="pk" r="4" fill="#22d3ee" style="offset-path:path('M215 185L300 105');animation-delay:0.45s;animation-duration:2.2s"/><circle class="pk" r="4" fill="var(--pink)" style="offset-path:path('M215 245L300 215');animation-delay:0.9s;animation-duration:2.2s"/><circle class="pk" r="4" fill="#22d3ee" style="offset-path:path('M300 160L385 150');animation-delay:1.35s;animation-duration:2.2s"/><circle class="pk" r="4" fill="var(--pink)" style="offset-path:path('M300 105L385 235');animation-delay:1.8s;animation-duration:2.2s"/><circle class="pk" r="4" fill="#22d3ee" style="offset-path:path('M300 215L385 235');animation-delay:2.25s;animation-duration:2.2s"/><circle class="pk" r="4" fill="var(--pink)" style="offset-path:path('M300 270L385 150');animation-delay:2.7s;animation-duration:2.2s"/><g class="flt" style="animation-delay:1s"><line x1="70" y1="54" x2="70" y2="70" stroke="var(--accent)" stroke-width="3"/><circle class="blink" cx="70" cy="50" r="5" fill="var(--pink)"/><rect x="40" y="70" width="60" height="46" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><rect x="32" y="84" width="8" height="18" rx="4" fill="var(--accent)"/><rect x="100" y="84" width="8" height="18" rx="4" fill="var(--accent)"/><circle cx="60" cy="92" r="5" fill="#22d3ee"/><circle cx="80" cy="92" r="5" fill="#22d3ee"/><path d="M62 104q8 6 16 0" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round"/></g><g class="flt" style="animation-delay:1s"><line x1="70" y1="249" x2="70" y2="265" stroke="var(--accent)" stroke-width="3"/><circle class="blink" cx="70" cy="245" r="5" fill="var(--pink)"/><rect x="40" y="265" width="60" height="46" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><rect x="32" y="279" width="8" height="18" rx="4" fill="var(--accent)"/><rect x="100" y="279" width="8" height="18" rx="4" fill="var(--accent)"/><circle cx="60" cy="287" r="5" fill="#22d3ee"/><circle cx="80" cy="287" r="5" fill="#22d3ee"/><path d="M62 299q8 6 16 0" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round"/></g><g class="bub sc"><rect x="112" y="60" width="62" height="30" rx="10" fill="var(--surface)" stroke="var(--pink)" stroke-width="2.5"/><circle cx="128" cy="75" r="3.5" fill="var(--pink)"/><circle cx="143" cy="75" r="3.5" fill="var(--pink)"/><circle cx="158" cy="75" r="3.5" fill="var(--pink)"/></g><g class="bub sc" style="animation-delay:3s"><rect x="112" y="258" width="62" height="30" rx="10" fill="var(--surface)" stroke="#22d3ee" stroke-width="2.5"/><circle cx="128" cy="273" r="3.5" fill="#22d3ee"/><circle cx="143" cy="273" r="3.5" fill="#22d3ee"/><circle cx="158" cy="273" r="3.5" fill="#22d3ee"/></g><path d="M70 125 C100 170 100 220 70 265" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.5"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M70 125 C100 170 100 220 70 265');animation-delay:0s;animation-duration:3s"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M70 265 C100 220 100 170 70 125');animation-delay:1.5s;animation-duration:3s"/><g class="flt" style="animation-delay:.6s"><rect x="448" y="45" width="130" height="125" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle cx="463" cy="59" r="3.5" fill="var(--pink)"/><circle cx="476" cy="59" r="3.5" fill="var(--accent)"/><circle cx="489" cy="59" r="3.5" fill="#22d3ee"/><line x1="448" y1="72" x2="578" y2="72" stroke="var(--accent)" stroke-width="2" opacity=".7"/><circle class="gat" style="--dx:-40px;--dy:30px;animation-delay:0.0s" cx="480" cy="100" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:30px;--dy:-30px;animation-delay:0.07s" cx="495" cy="115" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:40px;--dy:10px;animation-delay:0.14s" cx="475" cy="125" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:-20px;--dy:40px;animation-delay:0.21000000000000002s" cx="498" cy="95" r="5.5" fill="var(--pink)"/><circle class="gat" style="--dx:-50px;--dy:40px;animation-delay:0.28s" cx="540" cy="95" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:20px;--dy:50px;animation-delay:0.35000000000000003s" cx="555" cy="112" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:-30px;--dy:-20px;animation-delay:0.42000000000000004s" cx="535" cy="125" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:-60px;--dy:30px;animation-delay:0.49000000000000005s" cx="558" cy="98" r="5.5" fill="#22d3ee"/><circle class="gat" style="--dx:-30px;--dy:-60px;animation-delay:0.56s" cx="510" cy="150" r="5.5" fill="var(--accent)"/><circle class="gat" style="--dx:40px;--dy:-50px;animation-delay:0.6300000000000001s" cx="530" cy="147" r="5.5" fill="var(--accent)"/><circle class="gat" style="--dx:10px;--dy:-50px;animation-delay:0.7000000000000001s" cx="520" cy="135" r="5.5" fill="var(--accent)"/></g><path d="M397 190 C420 190 430 160 448 150" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.6"/><circle class="pk" r="4.5" fill="var(--pink)" style="offset-path:path('M397 190 C420 190 430 160 448 150');animation-delay:0.2s;animation-duration:2s"/><g class="pulse2"><rect x="470" y="235" width="90" height="90" rx="16" fill="var(--surface)" stroke="var(--pink)" stroke-width="3.5"/><rect x="490" y="255" width="50" height="50" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/></g><text x="515" y="286" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" text-anchor="middle">LLM</text><line x1="490" y1="235" x2="490" y2="224" stroke="var(--accent)" stroke-width="3"/><line x1="490" y1="325" x2="490" y2="336" stroke="var(--accent)" stroke-width="3"/><line x1="506" y1="235" x2="506" y2="224" stroke="var(--accent)" stroke-width="3"/><line x1="506" y1="325" x2="506" y2="336" stroke="var(--accent)" stroke-width="3"/><line x1="522" y1="235" x2="522" y2="224" stroke="var(--accent)" stroke-width="3"/><line x1="522" y1="325" x2="522" y2="336" stroke="var(--accent)" stroke-width="3"/><line x1="538" y1="235" x2="538" y2="224" stroke="var(--accent)" stroke-width="3"/><line x1="538" y1="325" x2="538" y2="336" stroke="var(--accent)" stroke-width="3"/><path d="M385 235 C420 260 440 275 470 280" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="dsh" opacity="0.6"/><circle class="pk" r="4.5" fill="#22d3ee" style="offset-path:path('M385 235 C420 260 440 275 470 280');animation-delay:0.8s;animation-duration:2s"/><text x="300" y="305" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">red neuronal</text><text x="513" y="358" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">LLM</text><text x="513" y="190" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">embeddings</text><path class="tw sc" style="animation-delay:0.5s" d="M250 36l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/><path class="tw sc" style="animation-delay:1.6s" d="M585 221l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#22d3ee"/></g></svg></sc-if>
+          </div>
+      </div>
+    </section>
+
+
+<section class="reveal col" id="proyectos" style="padding:0;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px"><h2 style="margin:0; font-size:20px; font-weight:400; letter-spacing:.16em; text-transform:uppercase">Proyectos</h2></div>
+      <p style="margin:0 0 14px; color:var(--muted)">Una selección de proyectos académicos y profesionales en los que he aplicado conocimientos de desarrollo de software, inteligencia artificial y gestión de datos.</p>
+      <div style="position:relative; flex:1 1 auto; display:flex; flex-direction:column"><div id="car-pro" class="car stackp" style="flex:1 1 auto">
+        <article class="card slide" style="padding:14px; display:grid; gap:8px">
+          <span class="mono" style="font-size:12px; color:var(--pink); font-weight:700">TRABAJO DE GRADO · INTELIGENCIA ARTIFICIAL</span>
+          <h3 style="margin:0; font-size:19px">Evaluación ética de datos mediante sistemas multiagente</h3>
+          <p style="margin:0; color:var(--muted)">Desarrollo de un sistema multiagente orientado a la evaluación ética de datos en proyectos de inteligencia artificial, mediante el análisis de la correspondencia entre los objetivos del negocio y la variable objetivo del conjunto de datos.</p>
+          <sc-if value="{{ open0 }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:15px; display:grid; gap:8px">
+              <div class="mono" style="font-size:12px; color:var(--pink); font-weight:700">SOBRE EL PROYECTO</div>
+              <div>El sistema utiliza una arquitectura basada en LangGraph para formular y evaluar hipótesis relacionadas con sesgos de encuadre, históricos y de selección.</div>
+              <div>Incorpora mecanismos de intervención humana cuando la información disponible resulta insuficiente para emitir una evaluación fundamentada. Su diseño toma como referencia estándares y marcos internacionales relacionados con la gestión de riesgos y la ética de la inteligencia artificial, entre ellos ISO/IEC TR 24027, IEEE 7000-2021, el EU AI Act y el NIST AI RMF.</div>
+            </div>
+          </sc-if>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between">
+            <div style="display:flex; flex-wrap:wrap; gap:6px"><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Python</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">LangGraph</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Agentic AI</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Ética de datos</span></div>
+            <button class="chip" onClick="{{ toggle0 }}" aria-expanded="{{ open0 }}">{{ label0 }}</button>
+          </div>
+        </article>
+        <article class="card slide" style="padding:14px; display:grid; gap:8px">
+          <span class="mono" style="font-size:12px; color:var(--pink); font-weight:700">EXPERIENCIA PROFESIONAL · DESARROLLO FULL STACK</span>
+          <h3 style="margin:0; font-size:19px">Desarrollo de aplicaciones web empresariales</h3>
+          <p style="margin:0; color:var(--muted)">Participación en el desarrollo de soluciones web orientadas a la gestión de información, la automatización de procesos internos y la generación de reportes empresariales.</p>
+          <sc-if value="{{ open1 }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:15px; display:grid; gap:8px">
+              <div class="mono" style="font-size:12px; color:var(--pink); font-weight:700">SOBRE EL PROYECTO</div>
+              <div>Desarrollo e integración de funcionalidades frontend y backend, implementación de APIs REST, autenticación mediante JWT y gestión de bases de datos relacionales.</div>
+              <div>Participación en actividades de automatización de reportes y documentos, pruebas de software, documentación técnica y despliegue de aplicaciones.</div>
+              <div>Por motivos de confidencialidad empresarial, el código fuente de estas soluciones no se encuentra disponible públicamente.</div>
+            </div>
+          </sc-if>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between">
+            <div style="display:flex; flex-wrap:wrap; gap:6px"><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">C#</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">.NET</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">React</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">PostgreSQL</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Docker</span></div>
+            <button class="chip" onClick="{{ toggle1 }}" aria-expanded="{{ open1 }}">{{ label1 }}</button>
+          </div>
+        </article>
+              <article class="card slide" style="padding:14px; display:grid; gap:8px">
+          <span class="mono" style="font-size:12px; color:var(--pink); font-weight:700">PROYECTO DE INVESTIGACIÓN · VISIÓN POR COMPUTADOR</span>
+          <h3 style="margin:0; font-size:19px">Análisis de radiografías de tórax mediante inteligencia artificial explicable</h3>
+          <p style="margin:0; color:var(--muted)">Desarrollo de una aplicación web que integra modelos de aprendizaje profundo para la clasificación de patologías en radiografías de tórax, incorporando técnicas de inteligencia artificial explicable para facilitar la interpretación de sus predicciones.</p>
+          <sc-if value="{{ open2 }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:15px; display:grid; gap:8px">
+              <div class="mono" style="font-size:12px; color:var(--pink); font-weight:700">SOBRE EL PROYECTO</div>
+              <div>Implementación de un modelo de clasificación multietiqueta y generación de mapas de activación mediante Grad-CAM, que permiten visualizar las regiones de la imagen que influyen en las predicciones.</div>
+              <div>La solución incorpora un visualizador interactivo de la arquitectura neuronal mediante D3.js, funcionalidades de gestión de pacientes, validación de resultados y una API desarrollada en Flask.</div>
+              <div>El proyecto explora la aplicación de la inteligencia artificial como herramienta de apoyo al análisis de imágenes médicas.</div>
+              <div><a href="https://github.com/AnaCarolina-04/chestxray-xai" target="_blank" rel="noopener" style="color:var(--accent)">Ver código en GitHub ↗</a></div>
+            </div>
+          </sc-if>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between">
+            <div style="display:flex; flex-wrap:wrap; gap:6px"><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Python</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">TensorFlow</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">CNN</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Grad-CAM</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">Flask</span><span class="mono" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--code)">D3.js</span></div>
+            <button class="chip" onClick="{{ toggle2 }}" aria-expanded="{{ open2 }}">{{ label2 }}</button>
+          </div>
+        </article>
+</div>
+    </div></section>
+</div>
+<section class="reveal" id="chat" style="padding:0;">
+      <h2 style="margin:0 0 2px; font-size:20px; font-weight:400; letter-spacing:.16em; text-transform:uppercase">Conoce más sobre mí</h2>
+      <p style="margin:0 0 14px; color:var(--muted)">Esta terminal es una forma diferente de explorar mi perfil, conocer mis intereses y descubrir las tecnologías con las que trabajo.</p>
+      <div class="card term" style="padding:0; overflow:hidden; border-color:var(--fillb)">
+        <div class="mono" style="display:flex; align-items:center; gap:7px; padding:10px 14px; border-bottom:2px solid var(--line); font-size:12.5px; color:var(--muted); background:var(--surface)">
+          <span style="width:11px; height:11px; border-radius:50%; background:#ff6ac1"></span><span style="width:11px; height:11px; border-radius:50%; background:#b78bfd"></span><span style="width:11px; height:11px; border-radius:50%; background:var(--line)"></span>
+          <span style="margin-left:8px">{{ usr }}@portfolio: ~</span>
+        </div>
+        <div class="mono" aria-live="polite" style="display:flex; flex-direction:column-reverse; gap:10px; padding:14px 16px; height:min(70vh,440px); overflow-y:auto; background:var(--code); font-size:14px">
+          <sc-for list="{{chat}}" as="m" hint-placeholder-count="2">
+            <div style="line-height:1.6; white-space:pre-wrap"><span style="{{ m.pstyle }}">{{ m.prefix }}</span> <span style="{{ m.tstyle }}">{{ m.text }}</span><sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span class="cursor"></span></sc-if></div>
+          </sc-for>
+        </div>
+        <div class="mono" style="display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px 0; background:var(--code); border-top:2px dashed var(--line)">
+          <span style="font-size:12px; color:var(--muted); align-self:center">comandos:</span>
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="5">
+            <button class="cmd" onClick="{{ q.ask }}">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <form onSubmit="{{send}}" class="mono" style="display:flex; align-items:center; gap:8px; padding:10px 16px 14px; background:var(--code)">
+          <span style="color:var(--pink); font-size:14px; white-space:nowrap">{{ usr }}@portfolio:~$</span>
+          <input type="text" value="{{draft}}" onChange="{{setDraft}}" placeholder="escribe help para ver los comandos" aria-label="Escribe un comando" autocomplete="off" style="flex:1 1 auto; min-width:0; min-height:40px; padding:0 4px; border:0; border-radius:0; background:transparent; color:var(--ink); caret-color:var(--pink); font-family:inherit; font-size:14px">
+          <button class="btn" type="submit" style="background:var(--fill); color:var(--onfill); min-height:40px">enter ↵</button>
+        </form>
+      </div>
+    </section>
+<section class="reveal" id="experiencia" style="padding:0;">
+      <h2 style="margin:0 0 2px; font-size:20px; font-weight:400; letter-spacing:.16em; text-transform:uppercase">Stack tecnológico</h2>
+      <p style="margin:0 0 14px; color:var(--muted)">Mapa vivo de lo que sé: frameworks, lenguajes y habilidades. Toca un nodo, arrástralo y mira cómo se mueve la red.</p>
+      <div class="card gx" style="padding:0; overflow:hidden">
+        <div style="background:var(--code); position:relative; min-width:0">
+          <div class="mono" style="position:absolute; top:10px; left:14px; z-index:2; font-size:12px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap"><span><b style="color:#ff6ac1">●</b> frameworks</span><span><b style="color:#7cc7ff">●</b> lenguajes</span><span><b style="color:#6ee7b7">●</b> habilidades</span></div>
+          <svg id="graph" viewBox="0 0 560 440" style="display:block; width:100%; max-width:560px; margin:0 auto; height:auto; touch-action:none" role="img" aria-label="Grafo de frameworks, lenguajes y habilidades" onPointerMove="{{ gMove }}" onPointerUp="{{ gUp }}" onPointerLeave="{{ gUp }}">
+            <defs>
+              <pattern id="gdots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--line)"/></pattern>
+              <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="560" height="440" fill="url(#gdots)" opacity=".7"/>
+            <g>
+              <sc-for list="{{edges}}" as="e" hint-placeholder-count="6">
+                <line x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" style="{{ e.style }}"/>
+              </sc-for>
+            </g>
+            <g>
+              <sc-for list="{{pulses}}" as="p" hint-placeholder-count="4">
+                <circle cx="{{ p.x }}" cy="{{ p.y }}" r="3.5" fill="var(--pink)" opacity=".9"/>
+              </sc-for>
+            </g>
+            <g>
+              <sc-for list="{{nodes}}" as="n" hint-placeholder-count="6">
+                <g onPointerDown="{{ n.down }}" style="cursor:grab">
+                  <circle cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.ro }}" style="{{ n.ring }}"/>
+                  <circle cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r }}" style="{{ n.cs }}"/>
+                  <text x="{{ n.x }}" y="{{ n.iy }}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="{{ n.fs }}" font-weight="700" style="pointer-events:none; fill:var(--ink)">{{ n.code }}</text>
+                  <text x="{{ n.x }}" y="{{ n.ty }}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" style="{{ n.ts }}; pointer-events:none">{{ n.label }}</text>
+                </g>
+              </sc-for>
+            </g>
+          </svg>
+        </div>
+        <aside style="padding:18px 20px; display:flex; flex-direction:column; gap:12px; border-left:2px solid var(--line)">
+          <div class="mono" style="font-size:12px; color:var(--accent); letter-spacing:.1em; text-transform:uppercase">{{ sel.kind }}</div>
+          <div>
+            <h3 style="margin:0; font-size:28px">{{ sel.title }}</h3>
+            <div class="mono" style="font-size:13px; color:var(--pink); margin-top:4px">{{ sel.when }}</div>
+            <div style="color:var(--accent); font-size:15px; margin-top:2px">{{ sel.sub }}</div>
+          </div>
+          <p style="margin:0; color:var(--ink); opacity:.85; line-height:1.65; font-size:21px">{{ sel.text }}</p>
+          <div style="margin-top:auto">
+            <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:.1em">Lo que uso</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px">
+              <sc-for list="{{techChips}}" as="c" hint-placeholder-count="8"><button class="cmd" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+<section class="reveal" id="juego" style="padding:0;">
+      <h2 style="margin:0 0 2px; font-size:20px; font-weight:400; letter-spacing:.16em; text-transform:uppercase">Minijuegos</h2>
+      <p style="margin:0 0 14px; color:var(--muted)">Dos clásicos para un descanso: Snake y tres en raya. En Snake, haz clic en el tablero, pulsa Enter para empezar y usa las flechas o WASD (en el celular, desliza el dedo).</p>
+      <div class="duo" style="align-items:stretch">
+        <div class="card" style="padding:16px; display:grid; gap:14px; align-content:start; justify-items:center">
+          <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px">
+            <span class="mono" style="font-size:13px; color:var(--pink); font-weight:700; letter-spacing:.08em">SNAKE</span>
+            <div style="display:flex; gap:8px">
+              <div class="card" style="padding:6px 14px; display:flex; align-items:baseline; gap:8px"><span class="mono" style="font-size:11px; color:var(--muted)">MANZANAS</span><span class="mono" style="font-size:20px; font-weight:700; color:var(--accent)">{{ snScore }}</span></div>
+              <div class="card" style="padding:6px 14px; display:flex; align-items:baseline; gap:8px"><span class="mono" style="font-size:11px; color:var(--muted)">RÉCORD</span><span class="mono" style="font-size:20px; font-weight:700; color:var(--pink)">{{ snBest }}</span></div>
+            </div>
+          </div>
+          <canvas id="sn-cv" tabindex="0" width="800" height="800" aria-label="Juego Snake" style="display:block; width:100%; max-width:520px; height:auto; aspect-ratio:1/1; border:3px solid var(--fillb); border-radius:16px; background:var(--code); touch-action:none; box-shadow:0 0 0 4px var(--surface)"></canvas>
+          <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px">
+            <p style="margin:0; font-size:14px; font-weight:700">{{ snMsg }}</p>
+            <button class="btn" onClick="{{ snStart }}" style="background:var(--fill); color:var(--onfill)">{{ snLabel }}</button>
+          </div>
+        </div>
+        <div class="card" style="padding:16px; display:grid; gap:14px; align-content:start; justify-items:center">
+          <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px">
+            <span class="mono" style="font-size:13px; color:var(--pink); font-weight:700; letter-spacing:.08em">TRES EN RAYA</span>
+            <span class="mono" style="font-size:12px; color:var(--muted)">tú (X) vs dev.bot (O)</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:520px; padding:14px; border:3px solid var(--fillb); border-radius:16px; background:var(--code); box-shadow:0 0 0 4px var(--surface); box-sizing:border-box">
+            <sc-for list="{{tttCells}}" as="tc" hint-placeholder-count="9">
+              <button onClick="{{ tc.play }}" aria-label="{{ tc.label }}" style="{{ tc.style }}">{{ tc.text }}</button>
+            </sc-for>
+          </div>
+          <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px">
+            <p style="margin:0; font-size:14px; font-weight:700">{{ tttMsg }}</p>
+            <button class="btn" onClick="{{ tttReset }}" style="background:var(--fill); color:var(--onfill)">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="reveal" id="contacto" style="padding:0;">
+      <div class="fill" style="background:var(--surface); border:3px solid var(--fillb); border-radius:24px; padding:clamp(32px,7vw,80px) clamp(20px,5vw,64px); display:grid; gap:18px; justify-items:center; text-align:center">
+        <span class="mono" style="font-size:13px; color:var(--pink); font-weight:700; letter-spacing:.12em">CONTÁCTAME</span>
+        <h2 style="margin:0; font-size:clamp(30px,5.5vw,60px); line-height:1.1; font-weight:700; max-width:900px">¿Tienes un proyecto en mente? Contáctame</h2>
+        <a class="btn" href="https://wa.me/573143543028?text=Hola%20Ana%2C%20tengo%20un%20proyecto%20en%20mente" target="_blank" rel="noopener" style="background:var(--fill); color:var(--onfill); font-size:clamp(16px,2vw,20px); padding:16px 34px; min-height:56px">Escríbeme por WhatsApp</a>
+      </div>
+    </section>
+
+      <footer style="margin-top:10px; background:var(--surface); border:2px solid var(--line); border-radius:20px; padding:clamp(20px,3.5vw,34px); display:grid; gap:26px">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:28px 40px; align-items:start">
+          <div style="display:grid; gap:10px; grid-column:span 1">
+            <span class="mono" style="font-size:22px; font-weight:700">an<span style="color:var(--pink)">.</span>ipynb</span>
+            <p style="margin:0; color:var(--muted); font-size:15px; line-height:1.6">Administradora de Sistemas Informáticos y desarrolladora Full Stack. Desarrollo web, datos e inteligencia artificial con criterio.</p>
+          </div>
+          <div style="display:grid; gap:10px; align-content:start">
+            <span class="mono" style="font-size:12px; color:var(--pink); font-weight:700; letter-spacing:.12em">EXPLORAR</span>
+            <a class="navlink" href="#intereses" style="padding:0">Intereses</a>
+            <a class="navlink" href="#proyectos" style="padding:0">Proyectos</a>
+            <a class="navlink" href="#experiencia" style="padding:0">Stack</a>
+            <a class="navlink" href="#juego" style="padding:0">Juegos</a>
+          </div>
+          <div style="display:grid; gap:10px; align-content:start">
+            <span class="mono" style="font-size:12px; color:var(--pink); font-weight:700; letter-spacing:.12em">CONECTEMOS</span>
+            <a class="navlink" href="#contacto" style="padding:0">Contacto</a>
+            <a class="navlink" href="https://wa.me/573143543028" target="_blank" rel="noopener" style="padding:0">WhatsApp ↗</a>
+            <a class="navlink" href="https://github.com/AnaCarolina-04" target="_blank" rel="noopener" style="padding:0">GitHub ↗</a>
+            <span style="color:var(--muted); font-size:14px">Manizales, Colombia</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px dashed var(--line)">
+          <p class="mono" style="margin:0; padding:0; font-size:12px; color:var(--muted)">© 2026 Ana Carolina Henao Villota</p>
+          <a class="mono navlink" href="#top" style="font-size:12px; padding:0">volver arriba ↑</a>
+        </div>
+      </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'es', usr: ['root','user','git','sudo','null','devops','coder','hacker','node','admin','debug'][Math.floor(Math.random()*11)], mem: this.memNew(), memSel: [], memMoves: 0, memLock: false, ttt: Array(9).fill(''), tttDone: '', snScore: 0, snBest: 0, snPhase: 'idle', sel: 'ana', expI: 0, proI: 0, msgs: [{ id: -5, from: 'bot', art: true, text: "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⡀⢢⣄⠀⢰⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣶⠀⣤⠈⣁⣘⣛⠳⠄⠃⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣤⣤⡀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠣⠰⣦⡀⣿⣿⠟⠳⣄⠀⠆⠄⡲⠿⢿⡿⠋⠀⠀⠀⠀⢀⡠⠶⠛⠉⠁⠀⠀⠈⢣\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⠘⣿⡇⢻⡇⠀⠀⠸⡆⠀⢀⡠⠖⠁⠀⠀⠀⠀⡠⠖⠉⠀⠀⠀⠀⠀⠀⠀⠀⢠\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⡢⢈⠳⢀⠻⣄⠀⠀⠁⠈⠀⠉⣿⡟⠃⡀⠐⠁⠀⠀⠀⠀⠀⢀⠖⠐⠀⠀⠀⡌\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣾⡋⠁⠀⢀⡀⠅⠈⢡⠀⠤⠶⠶⠚⢉⠄⠈⠀⠀⠀⠀⠀⠀⠀⠀⠘⣦⣀⢀⡠⠎⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠛⠛⠉⢁⠃⡜⢀⡇⡴⠺⣇⠠⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠁⠀⠀⠀\n⠀⣠⠶⠛⠛⠛⠲⠤⣄⠀⠀⠀⠀⠀⠀⠀⣾⣿⣷⠎⠀⠉⠉⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⣼⠃⠀⠀⠀⠀⠀⠀⠀⠑⢦⠀⠀⠀⠀⠀⠘⠋⠀⠀⠀⠀⢠⡇⠀⠀⠀⠀⠀⢀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⡇⠀⠀⣠⠖⢤⠀⠀⠀⠀⠀⠑⡄⠀⠀⠀⠀⠀⡆⢄⠀⢀⠎⠀⢀⠀⠐⠀⠁⠀⣀⣀⠀⠑⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⢣⠀⠀⠣⠀⠀⡆⠀⠀⠀⠀⠀⠘⡀⠀⠀⠀⠀⠈⢒⠕⠓⠒⠉⠀⠀⠀⠀⠀⠌⠀⠀⠃⢀⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠣⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⠀⠀⡠⠂⠡⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠒⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡠⠔⠁⢀⠔⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢺⠀⠠⠐⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡃⡸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀" }, { id: 0, from: 'bot', text: '¡Hola! Bienvenido a mi espacio digital.\n\nEsta terminal es una forma diferente de explorar mi perfil, conocer mis intereses y descubrir las tecnologías con las que trabajo.\n\nEscribe help para consultar los comandos disponibles.' }], draft: '', typing: false, dark: true, tab: 0, goal: 0, open0: false, open1: false, typed: '', phase: 'idle', score: 0, best: 0, left: 200, bug: 4, log: ['$ bug-hunter --listo'] };
+    this._n = 0;
+    this._phrases = ['Desarrolladora Full Stack | Administración de Sistemas Informáticos'];
+    this._pi = 0; this._ci = 0; this._del = false; this._hold = 0;
+  }
+  componentDidMount() {
+    this.startGraph();
+    this._lq = 0;
+    this._applyLang = () => {
+      const en = this.state.lang === 'en';
+      document.documentElement.lang = en ? 'en' : 'es';
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        const pn = n.parentNode && n.parentNode.nodeName;
+        if (pn === 'SCRIPT' || pn === 'STYLE' || pn === 'X-DC') continue;
+        const cur = n.nodeValue;
+        const orig = (n._en !== undefined && cur === n._en) ? n._es : cur;
+        n._es = orig;
+        let out = orig;
+        if (en) { const m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/); if (m[2]) { const t = this.tr(m[2]); if (t !== m[2]) out = m[1] + t + m[3]; } }
+        n._en = out;
+        if (out !== cur) n.nodeValue = out;
+      }
+      document.body.querySelectorAll('[aria-label],[placeholder],[alt]').forEach((el) => {
+        ['aria-label', 'placeholder', 'alt'].forEach((a) => {
+          if (!el.hasAttribute(a)) return;
+          el._la = el._la || {};
+          const cur = el.getAttribute(a), st = el._la[a];
+          const orig = (st && cur === st.en) ? st.es : cur;
+          const out = en ? this.tr(orig) : orig;
+          el._la[a] = { es: orig, en: out };
+          if (out !== cur) el.setAttribute(a, out);
+        });
+      });
+    };
+    this._lobs = new MutationObserver(() => { if (this._lq) return; this._lq = requestAnimationFrame(() => { this._lq = 0; this._applyLang(); }); });
+    this._lobs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt'] });
+    this._snKey = (e) => {
+      if (this.state.snPhase !== 'play') return;
+      const k = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[e.key];
+      if (!k) return;
+      const t = e.target; if (t && /INPUT|TEXTAREA/.test(t.tagName)) return;
+      e.preventDefault(); this.snDir(k[0], k[1]);
+    };
+    window.addEventListener('keydown', this._snKey);
+    const cv = document.getElementById('sn-cv');
+    if (cv) {
+      cv.addEventListener('click', () => cv.focus());
+      cv.addEventListener('keydown', (e) => { if (e.key === 'Enter' && this.state.snPhase !== 'play') { e.preventDefault(); this.snStart(); } });
+      let t0 = null;
+      cv.addEventListener('touchstart', (e) => { const t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY }; }, { passive: true });
+      cv.addEventListener('touchend', (e) => { if (!t0) return; const t = e.changedTouches[0]; const dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null; if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return; if (Math.abs(dx) > Math.abs(dy)) this.snDir(dx > 0 ? 1 : -1, 0); else this.snDir(0, dy > 0 ? 1 : -1); }, { passive: true });
+    }
+    this.snDraw();
+    this._typeTimer = setInterval(() => {
+      const ph = this._phrases[this._pi];
+      if (this._hold > 0) { this._hold--; return; }
+      if (!this._del) {
+        this._ci++;
+        if (this._ci >= ph.length) { this._ci = ph.length; this.setState({ typed: ph }); clearInterval(this._typeTimer); this._typeTimer = null; return; }
+      } else {
+        this._ci--;
+        if (this._ci <= 0) { this._ci = 0; this._del = false; this._pi = (this._pi + 1) % this._phrases.length; this._hold = 4; }
+      }
+      this.setState({ typed: ph.slice(0, this._ci) });
+    }, 75);
+  }
+  componentWillUnmount() { if (this._lobs) this._lobs.disconnect(); if (this._raf) cancelAnimationFrame(this._raf); if (this._rt) clearTimeout(this._rt); this.stop(); if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; } }
+  enDict() { return this._ed || (this._ed = {"Hola, soy Ana Carolina.": "Hi, I'm Ana Carolina.", "Intereses": "Interests", "Stack tecnológico": "Tech stack", "Proyectos": "Projects", "Juegos": "Games", "Contacto": "Contact", "PERFIL PROFESIONAL": "PROFESSIONAL PROFILE", "Formada en Administración de Sistemas Informáticos en la Universidad Nacional de Colombia, con estudios finalizados y experiencia en el desarrollo de aplicaciones web empresariales utilizando C#/.NET, React y PostgreSQL.": "I completed my studies in Management Information Systems (MIS) at the Universidad Nacional de Colombia and have experience building enterprise web applications with C#/.NET, React and PostgreSQL.", "Me interesa construir soluciones tecnológicas que integren el desarrollo de software, la computación en la nube y el aprovechamiento estratégico de los datos.": "I enjoy building technology solutions that bring together software development, cloud computing and the strategic use of data.", "Tengo especial interés en la ciencia de datos y la inteligencia artificial, particularmente en el procesamiento del lenguaje natural, las representaciones vectoriales (embeddings) y los sistemas agénticos. Me motiva comprender cómo estas tecnologías pueden transformar la información en conocimiento y contribuir a la solución de problemas reales.": "I am particularly drawn to data science and artificial intelligence, especially natural language processing, vector embeddings and agentic systems. I am motivated by how these technologies can turn information into knowledge and help solve real-world problems.", "Trabajemos juntos": "Let's work together", "Explorar proyectos": "Explore projects", "Minijuegos": "Mini-games", "archivo:": "file:", "estado:": "status:", "disponible para nuevos proyectos": "open to new projects", "ubicación:": "location:", "Áreas de interés": "Areas of interest", "Exploro diferentes áreas de la tecnología con el propósito de comprender, diseñar y desarrollar soluciones que conecten el software, los datos y la inteligencia artificial.": "I explore different areas of technology with the aim of understanding, designing and building solutions that connect software, data and artificial intelligence.", "red neuronal": "neural network", "Una selección de proyectos académicos y profesionales en los que he aplicado conocimientos de desarrollo de software, inteligencia artificial y gestión de datos.": "A selection of academic and professional projects in which I have applied my knowledge of software development, artificial intelligence and data management.", "TRABAJO DE GRADO · INTELIGENCIA ARTIFICIAL": "UNDERGRADUATE THESIS · ARTIFICIAL INTELLIGENCE", "Evaluación ética de datos mediante sistemas multiagente": "Ethical Data Evaluation with Multi-Agent Systems", "Desarrollo de un sistema multiagente orientado a la evaluación ética de datos en proyectos de inteligencia artificial, mediante el análisis de la correspondencia entre los objetivos del negocio y la variable objetivo del conjunto de datos.": "A multi-agent system for the ethical evaluation of data in artificial intelligence projects, analyzing how well business objectives align with the target variable of a dataset.", "SOBRE EL PROYECTO": "ABOUT THE PROJECT", "El sistema utiliza una arquitectura basada en LangGraph para formular y evaluar hipótesis relacionadas con sesgos de encuadre, históricos y de selección.": "The system is built on a LangGraph architecture to formulate and assess hypotheses about framing, historical and selection bias.", "Incorpora mecanismos de intervención humana cuando la información disponible resulta insuficiente para emitir una evaluación fundamentada. Su diseño toma como referencia estándares y marcos internacionales relacionados con la gestión de riesgos y la ética de la inteligencia artificial, entre ellos ISO/IEC TR 24027, IEEE 7000-2021, el EU AI Act y el NIST AI RMF.": "It includes human-in-the-loop mechanisms for cases where the available information is insufficient to reach a well-founded assessment. Its design is informed by international standards and frameworks for risk management and AI ethics, including ISO/IEC TR 24027, IEEE 7000-2021, the EU AI Act and the NIST AI RMF.", "Ética de datos": "Data ethics", "EXPERIENCIA PROFESIONAL · DESARROLLO FULL STACK": "PROFESSIONAL EXPERIENCE · FULL STACK DEVELOPMENT", "Desarrollo de aplicaciones web empresariales": "Enterprise Web Application Development", "Participación en el desarrollo de soluciones web orientadas a la gestión de información, la automatización de procesos internos y la generación de reportes empresariales.": "Contributed to the development of web solutions for information management, internal process automation and business reporting.", "Desarrollo e integración de funcionalidades frontend y backend, implementación de APIs REST, autenticación mediante JWT y gestión de bases de datos relacionales.": "Developed and integrated frontend and backend features, implemented REST APIs and JWT authentication, and managed relational databases.", "Participación en actividades de automatización de reportes y documentos, pruebas de software, documentación técnica y despliegue de aplicaciones.": "Contributed to report and document automation, software testing, technical documentation and application deployment.", "Por motivos de confidencialidad empresarial, el código fuente de estas soluciones no se encuentra disponible públicamente.": "Due to company confidentiality, the source code for these solutions is not publicly available.", "PROYECTO DE INVESTIGACIÓN · VISIÓN POR COMPUTADOR": "RESEARCH PROJECT · COMPUTER VISION", "Análisis de radiografías de tórax mediante inteligencia artificial explicable": "Chest X-Ray Analysis with Explainable Artificial Intelligence", "Desarrollo de una aplicación web que integra modelos de aprendizaje profundo para la clasificación de patologías en radiografías de tórax, incorporando técnicas de inteligencia artificial explicable para facilitar la interpretación de sus predicciones.": "A web application that integrates deep learning models to classify pathologies in chest X-rays, using explainable AI techniques to make the model's predictions easier to interpret.", "Implementación de un modelo de clasificación multietiqueta y generación de mapas de activación mediante Grad-CAM, que permiten visualizar las regiones de la imagen que influyen en las predicciones.": "Implementation of a multi-label classification model and Grad-CAM activation maps, which highlight the image regions that most influence each prediction.", "La solución incorpora un visualizador interactivo de la arquitectura neuronal mediante D3.js, funcionalidades de gestión de pacientes, validación de resultados y una API desarrollada en Flask.": "The solution includes an interactive visualizer of the neural architecture built with D3.js, patient management features, results validation and a Flask API.", "El proyecto explora la aplicación de la inteligencia artificial como herramienta de apoyo al análisis de imágenes médicas.": "The project explores the use of artificial intelligence as a tool to support medical image analysis.", "Ver código en GitHub ↗": "View code on GitHub ↗", "Ver más": "Show more", "Ver menos": "Show less", "Conoce más sobre mí": "Get to know me", "Esta terminal es una forma diferente de explorar mi perfil, conocer mis intereses y descubrir las tecnologías con las que trabajo.": "This terminal is a different way to explore my profile, learn about my interests and discover the technologies I work with.", "comandos:": "commands:", "Mapa vivo de lo que sé: frameworks, lenguajes y habilidades. Toca un nodo, arrástralo y mira cómo se mueve la red.": "An interactive map of my skills: frameworks, languages and practices. Tap a node, drag it, and watch the network move.", "lenguajes": "languages", "habilidades": "skills", "Lo que uso": "What I use", "Dos clásicos para un descanso: Snake y tres en raya. En Snake, haz clic en el tablero, pulsa Enter para empezar y usa las flechas o WASD (en el celular, desliza el dedo).": "Two classics for a short break: Snake and tic-tac-toe. In Snake, click the board, press Enter to start, and steer with the arrow keys or WASD (on mobile, swipe).", "MANZANAS": "APPLES", "RÉCORD": "BEST", "TRES EN RAYA": "TIC-TAC-TOE", "tú (X) vs dev.bot (O)": "you (X) vs dev.bot (O)", "Reiniciar": "Restart", "Jugar otra vez": "Play again", "Iniciar (Enter)": "Start (Enter)", "¡Ganaste!": "You won!", "Ganó dev.bot": "dev.bot won", "Empate": "Draw", "Tu turno": "Your turn", "Haz clic en el tablero y pulsa Enter.": "Click the board and press Enter.", "Come las manzanas rosadas.": "Eat the pink apples.", "CONTÁCTAME": "CONTACT ME", "¿Tienes un proyecto en mente? Contáctame": "Have a project in mind? Let's talk", "Escríbeme por WhatsApp": "Message me on WhatsApp", "Administradora de Sistemas Informáticos y desarrolladora Full Stack. Desarrollo web, datos e inteligencia artificial con criterio.": "MIS administrator and Full Stack developer. Web development, data and artificial intelligence, approached with sound judgment.", "EXPLORAR": "EXPLORE", "CONECTEMOS": "LET'S CONNECT", "volver arriba ↑": "back to top ↑", "Modo claro": "Light mode", "Modo oscuro": "Dark mode", "escribiendo...": "typing...", "Cambiar entre modo claro y oscuro": "Switch between light and dark mode", "Foto de perfil de Ana Carolina Henao": "Profile photo of Ana Carolina Henao", "Desarrollo web: código que se escribe, solicitudes entre frontend, backend y base de datos": "Web development: code being written, requests between frontend, backend and database", "Migración a la nube: paquetes de datos viajan de los servidores a la nube": "Cloud migration: data packets travel from servers to the cloud", "Ciencia de datos: gráficos que cambian, puntos que forman grupos y tendencias": "Data science: changing charts, points forming clusters and trends", "Inteligencia artificial: red neuronal, agentes que se envían mensajes y vectores que se agrupan": "Artificial intelligence: neural network, agents exchanging messages and clustering vectors", "escribe help para ver los comandos": "type help to see the commands", "Escribe un comando": "Type a command", "Grafo de frameworks, lenguajes y habilidades": "Graph of frameworks, languages and skills", "Juego Snake": "Snake game", "Desarrollo web": "Web development", "DESARROLLO WEB": "WEB DEVELOPMENT", "Diseño y desarrollo de aplicaciones web que integran interfaces de usuario, lógica de negocio y gestión de datos. Me interesa construir soluciones mantenibles, escalables y orientadas a las necesidades reales de sus usuarios.": "Design and development of web applications that combine user interfaces, business logic and data management. I focus on building solutions that are maintainable, scalable and grounded in the real needs of their users.", "Arquitectura de software": "Software architecture", "Cloud Computing y migración a la nube": "Cloud Computing and Cloud Migration", "Me interesa la modernización de aplicaciones e infraestructuras mediante tecnologías cloud, explorando estrategias de migración, automatización de despliegues y gestión eficiente de recursos tecnológicos.": "I am interested in modernizing applications and infrastructure with cloud technologies, including migration strategies, deployment automation and the efficient management of technology resources.", "Infraestructura como código": "Infrastructure as code", "Ciencia de datos": "Data science", "CIENCIA DE DATOS": "DATA SCIENCE", "Me apasiona comprender lo que hay detrás de los datos: identificar patrones, descubrir relaciones y transformar información en conocimiento mediante técnicas de análisis, visualización y aprendizaje automático.": "I am passionate about understanding what lies behind the data: identifying patterns, uncovering relationships and turning information into knowledge through analysis, visualization and machine learning.", "Análisis exploratorio": "Exploratory analysis", "Visualización de datos": "Data visualization", "Inteligencia artificial": "Artificial intelligence", "IA": "AI", "Me interesa investigar cómo los sistemas inteligentes representan el conocimiento, interpretan el lenguaje y resuelven problemas. Mi curiosidad se centra especialmente en el procesamiento del lenguaje natural, los embeddings, los modelos de lenguaje y las arquitecturas basadas en agentes, desde una perspectiva técnica y responsable.": "I am interested in how intelligent systems represent knowledge, interpret language and solve problems. My curiosity centers on natural language processing, embeddings, language models and agent-based architectures, approached from a technical and responsible perspective.", "¡Hola! Bienvenido a mi espacio digital.\n\nEsta terminal es una forma diferente de explorar mi perfil, conocer mis intereses y descubrir las tecnologías con las que trabajo.\n\nEscribe help para consultar los comandos disponibles.": "Hello! Welcome to my digital space.\n\nThis terminal is a different way to explore my profile, learn about my interests and discover the technologies I work with.\n\nType help to see the available commands.", "Comandos disponibles:\n  stack · intereses · experiencia · formacion\n  proyectos · disponibilidad · contacto · clear": "Available commands:\n  stack · interests · experience · education\n  projects · availability · contact · clear", "Trabajo principalmente con C#/.NET, React, PostgreSQL y Python. También exploro tecnologías relacionadas con la nube y la inteligencia artificial.": "I mainly work with C#/.NET, React, PostgreSQL and Python, and I am also exploring cloud and artificial intelligence technologies.", "Mis principales intereses son el desarrollo web, la computación en la nube, la ciencia de datos y la inteligencia artificial, especialmente NLP y embeddings.": "My main interests are web development, cloud computing, data science and artificial intelligence, with a particular focus on NLP and embeddings.", "Tengo experiencia en aplicaciones web empresariales, integración de APIs, gestión de bases de datos y automatización de procesos.": "I have experience with enterprise web applications, API integration, database management and process automation.", "Realicé mis estudios en Administración de Sistemas Informáticos en la Universidad Nacional de Colombia, sede Manizales.": "I studied Management Information Systems (MIS) at the Universidad Nacional de Colombia, Manizales campus.", "He trabajado en proyectos de desarrollo Full Stack, evaluación ética de datos mediante agentes de IA e inteligencia artificial explicable.": "I have worked on Full Stack development projects, ethical data evaluation with AI agents, and explainable artificial intelligence.", "Estoy abierta a oportunidades profesionales, nuevos proyectos y espacios de colaboración que me permitan seguir aprendiendo y aportando valor.": "I am open to professional opportunities, new projects and collaborations that allow me to keep learning and add value.", "Puedes comunicarte conmigo mediante los canales disponibles en la sección de contacto.": "You can reach me through the channels listed in the contact section.", "¡Hola! Escribe help para ver los comandos disponibles.": "Hello! Type help to see the available commands.", "Más abajo hay unos minijuegos: Snake y tres en raya.": "Further down you will find a couple of mini-games: Snake and tic-tac-toe.", "Del servidor a la interfaz": "From server to user interface", "Lenguajes de programación y consulta": "Programming and query languages", "Prácticas y herramientas de apoyo": "Supporting practices and tools", "Frameworks y bibliotecas para construir aplicaciones web y sistemas de agentes.": "Frameworks and libraries for building web applications and agent-based systems.", "Lenguajes para construir aplicaciones, analizar datos y consultar bases de datos.": "Languages for building applications, analyzing data and querying databases.", "Prácticas que completan el desarrollo: probar, documentar, desplegar y automatizar.": "Practices that complete the development cycle: testing, documenting, deploying and automating.", "Framework de Microsoft para crear APIs y aplicaciones web en C#.": "Microsoft's framework for building APIs and web applications in C#.", "Biblioteca de JavaScript para construir interfaces de usuario con componentes.": "JavaScript library for building component-based user interfaces.", "Framework de React para sitios y aplicaciones con renderizado en servidor.": "React framework for server-rendered websites and applications.", "Framework de CSS basado en clases utilitarias para diseñar interfaces rápido.": "Utility-first CSS framework for building interfaces quickly.", "Biblioteca para construir flujos y sistemas de agentes de IA.": "Library for building AI agent workflows and systems.", "Lenguaje orientado a objetos de Microsoft, base del ecosistema .NET.": "Microsoft's object-oriented language and the foundation of the .NET ecosystem.", "Superconjunto de JavaScript con tipado estático.": "A superset of JavaScript that adds static typing.", "Lenguaje de la web para dar interactividad a las páginas.": "The core language of the web, used to make pages interactive.", "Lenguaje versátil, muy usado en ciencia de datos e inteligencia artificial.": "A versatile language widely used in data science and artificial intelligence.", "Lenguaje de consultas y base de datos relacional de código abierto.": "A query language, and an open-source relational database.", "Lenguajes de propósito general para programación orientada a objetos.": "General-purpose languages for object-oriented programming.", "Verificar que el software funcione correctamente de forma automática.": "Automatically verifying that software works as expected.", "Describir cómo funciona y se usa un sistema de forma clara.": "Clearly describing how a system works and how to use it.", "Plataforma para empaquetar aplicaciones en contenedores portables.": "Platform for packaging applications into portable containers.", "Sistema de control de versiones para registrar y compartir cambios en el código.": "Version control system for tracking and sharing code changes.", "Automatizar tareas repetitivas, como reportes y documentos.": "Automating repetitive tasks such as reports and documents.", "Interpretar, limpiar y visualizar datos para apoyar decisiones.": "Interpreting, cleaning and visualizing data to support decisions.", "Pruebas": "Testing", "Documentación": "Documentation", "Automatización": "Automation", "Análisis de datos": "Data analysis", "Habilidades": "Skills", "Lenguajes": "Languages", "Perfil": "Profile", "Grupo": "Group", "Desarrolladora Full Stack": "Full Stack Developer", "Administradora de Sistemas Informáticos. Mi stack se organiza en tres grupos: frameworks, lenguajes y habilidades. Toca uno para ver su detalle.": "MIS administrator. My stack is organized into three groups: frameworks, languages and skills. Tap any item to see its details.", "Cambiar idioma": "Change language"}); }
+  tr(s) {
+    this._tc = this._tc || new Map();
+    if (this._tc.has(s)) return this._tc.get(s);
+    const D = this.enDict(); let r = D[s], m;
+    if (r === undefined) r = D[s.replace(/\s+/g, ' ')];
+    if (r === undefined) {
+      if ((m = s.match(/^Comando no reconocido: ([\s\S]*)\nEscribe help para ver los comandos disponibles\.$/))) r = 'Unrecognized command: ' + m[1] + '\nType help to see the available commands.';
+      else if ((m = s.match(/^(\d+) elementos$/))) r = m[1] + ' items';
+      else if ((m = s.match(/^Ir a la tarjeta (\d+)$/))) r = 'Go to card ' + m[1];
+      else if ((m = s.match(/^Casilla (\d+)(?: ([XO]))?$/))) r = 'Cell ' + m[1] + (m[2] ? ' ' + m[2] : '');
+      else {
+        for (const k in D) {
+          if (k.length > 30 && s.startsWith(k + ' ')) {
+            const rest = s.slice(k.length + 1).split(' · ').map((x) => { const e = x.endsWith('.'); const b = e ? x.slice(0, -1) : x; return (D[b] || b) + (e ? '.' : ''); }).join(' · ');
+            r = D[k] + ' ' + rest; break;
+          }
+        }
+      }
+    }
+    if (r === undefined) r = s;
+    this._tc.set(s, r); return r;
+  }
+  norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  answer(text) {
+    const q = this.norm(text).replace(/^[>$ ]+/, '').trim();
+    const has = (...w) => w.some((x) => q === x || q.includes(x));
+    if (has('help', 'ayuda', 'comandos', 'commands')) return 'Comandos disponibles:\n  stack · intereses · experiencia · formacion\n  proyectos · disponibilidad · contacto · clear';
+    if (has('stack', 'tecnolog', 'tech')) return 'Trabajo principalmente con C#/.NET, React, PostgreSQL y Python. También exploro tecnologías relacionadas con la nube y la inteligencia artificial.';
+    if (has('interes', 'interest')) return 'Mis principales intereses son el desarrollo web, la computación en la nube, la ciencia de datos y la inteligencia artificial, especialmente NLP y embeddings.';
+    if (has('experiencia', 'experience')) return 'Tengo experiencia en aplicaciones web empresariales, integración de APIs, gestión de bases de datos y automatización de procesos.';
+    if (has('formacion', 'estudi', 'universidad', 'education', 'studies', 'study', 'university')) return 'Realicé mis estudios en Administración de Sistemas Informáticos en la Universidad Nacional de Colombia, sede Manizales.';
+    if (has('proyecto', 'project')) return 'He trabajado en proyectos de desarrollo Full Stack, evaluación ética de datos mediante agentes de IA e inteligencia artificial explicable.';
+    if (has('disponib', 'availab')) return 'Estoy abierta a oportunidades profesionales, nuevos proyectos y espacios de colaboración que me permitan seguir aprendiendo y aportando valor.';
+    if (has('contacto', 'whatsapp', 'escrib', 'contact')) return 'Puedes comunicarte conmigo mediante los canales disponibles en la sección de contacto.';
+    if (has('hola', 'buenas', 'hey', 'hello') || q === 'hi') return '¡Hola! Escribe help para ver los comandos disponibles.';
+    if (has('snake', 'juego', 'game')) return 'Más abajo hay unos minijuegos: Snake y tres en raya.';
+    return 'Comando no reconocido: ' + text + '\nEscribe help para ver los comandos disponibles.';
+  }
+  ask = (text) => {
+    const t = (text || '').trim();
+    if (!t || this.state.typing) return;
+    if (this.norm(t) === 'clear') { this.setState({ msgs: [], draft: '' }); return; }
+    const id = Date.now();
+    this.setState({ msgs: [...this.state.msgs, { id, from: 'me', text: t }].slice(-30), draft: '', typing: true });
+    this._rt = setTimeout(() => {
+      this.setState({ msgs: [...this.state.msgs, { id: id + 1, from: 'bot', text: this.answer(t) }].slice(-30), typing: false });
+    }, 650);
+  };
+  step(id) { const el = document.getElementById(id); const f = el && el.firstElementChild; return { el, w: (f ? f.getBoundingClientRect().width : 0) + 18 }; }
+  go(id, i) { const { el, w } = this.step(id); if (el) el.scrollTo({ left: i * w, behavior: 'smooth' }); }
+  onScrollCar(id, key, n) { const { el, w } = this.step(id); if (!el || !w) return; const i = Math.min(n - 1, Math.max(0, Math.round(el.scrollLeft / w))); if (i !== this.state[key]) this.setState({ [key]: i }); }
+  dots(id, key, n) { const cur = this.state[key]; return Array.from({ length: n }, (_, i) => ({ label: 'Ir a la tarjeta ' + (i + 1), go: () => this.go(id, i), style: 'height:10px;border:0;padding:0;border-radius:6px;cursor:pointer;transition:width .25s ease,background .25s ease;width:' + (i === cur ? '26px' : '10px') + ';background:' + (i === cur ? 'var(--pink)' : 'var(--line)') })); }
+  graph() {
+    if (this._g) return this._g;
+    const C = { c: '#b78bfd', f: '#ff6ac1', l: '#7cc7ff', h: '#6ee7b7' };
+    const groups = [
+      { id: 'f', label: 'Frameworks', code: 'FW', ang: -90, title: 'Frameworks', sub: 'Del servidor a la interfaz', text: 'Frameworks y bibliotecas para construir aplicaciones web y sistemas de agentes.', items: [
+        ['asp', 'NET', 'ASP.NET Core', 'Framework de Microsoft para crear APIs y aplicaciones web en C#.'],
+        ['re', 'Re', 'React', 'Biblioteca de JavaScript para construir interfaces de usuario con componentes.'],
+        ['nx', 'Nx', 'Next.js', 'Framework de React para sitios y aplicaciones con renderizado en servidor.'],
+        ['tw', 'Tw', 'Tailwind CSS', 'Framework de CSS basado en clases utilitarias para diseñar interfaces rápido.'],
+        ['lg', 'LG', 'LangGraph', 'Biblioteca para construir flujos y sistemas de agentes de IA.'] ] },
+      { id: 'l', label: 'Lenguajes', code: 'LN', ang: 150, title: 'Lenguajes', sub: 'Lenguajes de programación y consulta', text: 'Lenguajes para construir aplicaciones, analizar datos y consultar bases de datos.', items: [
+        ['cs', 'C#', 'C#', 'Lenguaje orientado a objetos de Microsoft, base del ecosistema .NET.'],
+        ['ts', 'TS', 'TypeScript', 'Superconjunto de JavaScript con tipado estático.'],
+        ['js', 'JS', 'JavaScript', 'Lenguaje de la web para dar interactividad a las páginas.'],
+        ['py', 'Py', 'Python', 'Lenguaje versátil, muy usado en ciencia de datos e inteligencia artificial.'],
+        ['sql', 'SQL', 'SQL / PostgreSQL', 'Lenguaje de consultas y base de datos relacional de código abierto.'],
+        ['jv', 'Jv', 'Java / C++', 'Lenguajes de propósito general para programación orientada a objetos.'] ] },
+      { id: 'h', label: 'Habilidades', code: 'HB', ang: 30, title: 'Habilidades', sub: 'Prácticas y herramientas de apoyo', text: 'Prácticas que completan el desarrollo: probar, documentar, desplegar y automatizar.', items: [
+        ['tst', 'Test', 'Pruebas', 'Verificar que el software funcione correctamente de forma automática.'],
+        ['doc', 'Doc', 'Documentación', 'Describir cómo funciona y se usa un sistema de forma clara.'],
+        ['dk', 'Dk', 'Docker', 'Plataforma para empaquetar aplicaciones en contenedores portables.'],
+        ['git', 'Git', 'Git', 'Sistema de control de versiones para registrar y compartir cambios en el código.'],
+        ['aut', 'Au', 'Automatización', 'Automatizar tareas repetitivas, como reportes y documentos.'],
+        ['adt', 'An', 'Análisis de datos', 'Interpretar, limpiar y visualizar datos para apoyar decisiones.'] ] }
+    ];
+    const cx = 280, cy = 215; const rad = (d) => (d * Math.PI) / 180;
+    const N = [{ id: 'ana', code: 'AC', label: 'an.ipynb', x: cx, y: cy, r: 28, k: 'c', col: '#ff6ac1', kind: 'Perfil', title: 'Ana Carolina Henao Villota', when: 'Manizales, CO', sub: 'Desarrolladora Full Stack', text: 'Administradora de Sistemas Informáticos. Mi stack se organiza en tres grupos: frameworks, lenguajes y habilidades. Toca uno para ver su detalle.' }];
+    const E = [];
+    groups.forEach((g) => {
+      const col = C[g.id]; const hx = cx + 92 * Math.cos(rad(g.ang)), hy = cy + 92 * Math.sin(rad(g.ang));
+      N.push({ id: 'g' + g.id, code: g.code, label: g.label, x: hx, y: hy, r: 22, k: 'h', col, kind: 'Grupo', title: g.title, when: g.items.length + ' elementos', sub: g.sub, text: g.text + ' ' + g.items.map((i) => i[2]).join(' · ') + '.', cat: g.id });
+      E.push(['ana', 'g' + g.id]);
+      const n = g.items.length; const step = 40;
+      g.items.forEach((it, i) => {
+        const a = g.ang + (i - (n - 1) / 2) * step; const lx = hx + 88 * Math.cos(rad(a)), ly = hy + 88 * Math.sin(rad(a));
+        N.push({ id: it[0], code: it[1], label: it[2], x: Math.max(30, Math.min(530, lx)), y: Math.max(26, Math.min(405, ly)), r: 14, k: 'l', col, kind: g.title, title: it[2], when: g.title, sub: g.sub, text: it[3], cat: g.id });
+        E.push(['g' + g.id, it[0]]);
+      });
+    });
+    [['asp', 'cs'], ['re', 'ts'], ['nx', 're'], ['lg', 'py'], ['sql', 'adt'], ['dk', 'asp']].forEach((e) => E.push(e));
+    N.forEach((n, i) => { n.bx = n.x; n.by = n.y; n.vx = 0; n.vy = 0; n.ph = i * 1.7; });
+    this._g = { N, E, by: Object.fromEntries(N.map((n) => [n.id, n])) };
+    return this._g;
+  }
+  svgPt(e) { const svg = document.getElementById('graph'); if (!svg || !svg.getScreenCTM) return null; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+  startGraph() {
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let last = 0; let t0 = performance.now();
+    const loop = (now) => {
+      this._raf = requestAnimationFrame(loop);
+      if (now - last < 33) return; last = now;
+      const svg = document.getElementById('graph'); if (!svg) return;
+      const r = svg.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const { N, E, by } = this.graph(); const t = (now - t0) / 1000;
+      const dragId = this._drag;
+      N.forEach((n) => {
+        if (n.id === dragId) return;
+        let fx = (n.bx - n.x) * 0.035, fy = (n.by - n.y) * 0.035;
+        if (!calm) { fx += Math.sin(t * 0.9 + n.ph) * 0.35; fy += Math.cos(t * 0.7 + n.ph * 1.3) * 0.35; }
+        n._fx = fx; n._fy = fy;
+      });
+      E.forEach(([a, b]) => {
+        const A = by[a], B = by[b]; const dx = B.x - A.x, dy = B.y - A.y; const d = Math.hypot(dx, dy) || 1; const rest = Math.hypot(B.bx - A.bx, B.by - A.by);
+        const f = (d - rest) * 0.02; const ux = dx / d, uy = dy / d;
+        if (A.id !== dragId) { A._fx += ux * f; A._fy += uy * f; }
+        if (B.id !== dragId) { B._fx -= ux * f; B._fy -= uy * f; }
+      });
+      N.forEach((n) => { if (n.id === dragId) return; n.vx = (n.vx + n._fx) * 0.86; n.vy = (n.vy + n._fy) * 0.86; n.x += n.vx; n.y += n.vy; });
+      this.setState({ tick: now });
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+  memNew() { const t = ['React', 'Python', 'C#', 'SQL', 'Docker', 'Git']; const a = [...t, ...t].map((x, i) => ({ id: i, t: x, open: false, done: false })); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  memFlip(i) {
+    const s = this.state; if (s.memLock) return; const c = s.mem[i]; if (c.open || c.done) return;
+    const mem = s.mem.map((x, k) => k === i ? { ...x, open: true } : x); const sel = [...s.memSel, i];
+    if (sel.length < 2) { this.setState({ mem, memSel: sel }); return; }
+    const [a, b] = sel; const ok = mem[a].t === mem[b].t;
+    this.setState({ mem, memSel: [], memMoves: s.memMoves + 1, memLock: true });
+    setTimeout(() => { this.setState({ mem: this.state.mem.map((x, k) => (k === a || k === b) ? (ok ? { ...x, done: true } : { ...x, open: false }) : x), memLock: false }); }, ok ? 250 : 750);
+  }
+  tttWin(b) { const L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; for (const [x, y, z] of L) if (b[x] && b[x] === b[y] && b[x] === b[z]) return b[x]; return b.every(Boolean) ? 'D' : ''; }
+  tttPlay(i) {
+    const s = this.state; if (s.tttDone || s.ttt[i]) return;
+    const b = [...s.ttt]; b[i] = 'X'; let r = this.tttWin(b);
+    if (!r) {
+      const L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const find = (m) => { for (const l of L) { const v = l.map((k) => b[k]); if (v.filter((x) => x === m).length === 2 && v.includes('')) return l[v.indexOf('')]; } return -1; };
+      let mv = find('O'); if (mv < 0) mv = find('X');
+      if (mv < 0 && !b[4]) mv = 4;
+      if (mv < 0) { const fr = b.map((x, k) => x ? -1 : k).filter((k) => k >= 0); mv = fr[Math.floor(Math.random() * fr.length)]; }
+      b[mv] = 'O'; r = this.tttWin(b);
+    }
+    this.setState({ ttt: b, tttDone: r });
+  }
+  snDir(dx, dy) { const g = this._sn; if (!g || this.state.snPhase !== 'play') return; if (g.dir.x === -dx && g.dir.y === -dy) return; g.next = { x: dx, y: dy }; }
+  snFood() { const g = this._sn; let f; do { f = { x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20) }; } while (g.snake.some((c) => c.x === f.x && c.y === f.y)); g.food = f; }
+  snStart = () => {
+    if (this._snTimer) clearInterval(this._snTimer);
+    this._sn = { snake: [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }], dir: { x: 1, y: 0 }, next: { x: 1, y: 0 }, food: null };
+    this.snFood();
+    this.setState({ snPhase: 'play', snScore: 0 });
+    this.snDraw();
+    this._snTimer = setInterval(() => this.snStep(), 115);
+  };
+  snStep() {
+    const g = this._sn; if (!g) return;
+    g.dir = g.next;
+    const h = { x: g.snake[0].x + g.dir.x, y: g.snake[0].y + g.dir.y };
+    const eat = g.food && h.x === g.food.x && h.y === g.food.y;
+    const body = eat ? g.snake : g.snake.slice(0, -1);
+    if (h.x < 0 || h.y < 0 || h.x >= 20 || h.y >= 20 || body.some((c) => c.x === h.x && c.y === h.y)) {
+      clearInterval(this._snTimer); this._snTimer = null;
+      const sc = this.state.snScore;
+      this.setState({ snPhase: 'over', snBest: Math.max(this.state.snBest, sc) });
+      this.snDraw(true); return;
+    }
+    g.snake.unshift(h);
+    if (eat) { this.snFood(); this.setState({ snScore: this.state.snScore + 1 }); } else g.snake.pop();
+    this.snDraw();
+  }
+  snDraw(over) {
+    const cv = document.getElementById('sn-cv'); if (!cv) return;
+    const ctx = cv.getContext('2d'), c = 20, cs = getComputedStyle(cv);
+    const css = (n, d) => (cs.getPropertyValue(n) || '').trim() || d;
+    const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+    const pink = css('--pink', '#ff6ac1'), acc = css('--accent', '#b78bfd');
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, 400, 400);
+    const bg = css('--code', '#0c0817'), line = css('--line', '#2b2147');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 400, 400);
+    for (let x = 0; x < 20; x++) for (let y = 0; y < 20; y++) if ((x + y) % 2) { ctx.fillStyle = line; ctx.globalAlpha = .35; ctx.fillRect(x * c, y * c, c, c); ctx.globalAlpha = 1; }
+    const g = this._sn || { snake: [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }, { x: 7, y: 10 }], dir: { x: 1, y: 0 }, food: { x: 14, y: 10 } };
+    if (g.food) {
+      const fx = g.food.x * c + 10, fy = g.food.y * c + 11;
+      ctx.shadowColor = pink; ctx.shadowBlur = 12; ctx.fillStyle = pink; ctx.beginPath(); ctx.arc(fx, fy, 7, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#6ee7b7'; ctx.beginPath(); ctx.ellipse(fx + 3, fy - 8, 4, 2, -0.6, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(fx - 3, fy - 3, 2, 0, 7); ctx.fill();
+    }
+    const n = g.snake.length;
+    for (let i = n - 1; i >= 0; i--) {
+      const p = g.snake[i], head = i === 0, inset = head ? 1 : 2 + Math.min(2, i / n * 2);
+      ctx.fillStyle = head ? acc : (i % 2 ? '#6ee7b7' : '#52d3a2');
+      if (head) { ctx.shadowColor = acc; ctx.shadowBlur = 10; }
+      rr(p.x * c + inset, p.y * c + inset, c - 2 * inset, c - 2 * inset, head ? 7 : 5); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    const h = g.snake[0], d = g.dir || { x: 1, y: 0 }, cx = h.x * c + 10, cy = h.y * c + 10, px = -d.y, py = d.x;
+    ctx.fillStyle = '#fff';
+    [-1, 1].forEach((k) => { ctx.beginPath(); ctx.arc(cx + d.x * 3 + px * 4 * k, cy + d.y * 3 + py * 4 * k, 2.6, 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#110b1f';
+    [-1, 1].forEach((k) => { ctx.beginPath(); ctx.arc(cx + d.x * 4 + px * 4 * k, cy + d.y * 4 + py * 4 * k, 1.2, 0, 7); ctx.fill(); });
+    const msg = over ? ['GAME OVER', this.state.lang === 'en' ? 'press Enter to play again' : 'pulsa Enter para jugar otra vez'] : (!this._sn ? ['SNAKE', this.state.lang === 'en' ? 'click here and press Enter' : 'haz clic aquí y pulsa Enter'] : null);
+    if (msg) {
+      ctx.fillStyle = over ? 'rgba(12,8,23,.72)' : 'rgba(12,8,23,.94)'; ctx.fillRect(0, 0, 400, 400);
+      ctx.textAlign = 'center'; ctx.fillStyle = over ? pink : acc; ctx.font = '700 34px Lato, sans-serif'; ctx.fillText(msg[0], 200, 195);
+      ctx.fillStyle = '#cfc6e8'; ctx.font = '15px monospace'; ctx.fillText(msg[1], 200, 225);
+    }
+  }
+  stop() { if (this._timer) { clearInterval(this._timer); this._timer = null; } }
+  rnd(not) { let k = Math.floor(Math.random() * 12); if (k === not) k = (k + 5) % 12; return k; }
+  push(line) { return [...this.state.log, line].slice(-4); }
+  start = () => {
+    this.stop();
+    this._n = 0;
+    this.setState({ phase: 'play', score: 0, left: 200, bug: this.rnd(-1), log: ['$ bug-hunter --inicio'] });
+    this._timer = setInterval(() => {
+      const s = this.state;
+      if (s.phase !== 'play') return;
+      const left = s.left - 1;
+      if (left <= 0) {
+        this.stop();
+        this.setState({ phase: 'over', left: 0, bug: -1, best: Math.max(s.best, s.score), log: [...s.log, '$ build terminado: ' + s.score + ' tickets cerrados'].slice(-4) });
+        return;
+      }
+      this._n++;
+      const every = Math.max(4, 9 - Math.floor(s.score / 4));
+      this.setState(this._n % every === 0 ? { left, bug: this.rnd(s.bug) } : { left });
+    }, 100);
+  };
+  renderVals() {
+    const s = this.state;
+    const t = s.dark
+      ? { vars: '--bg:#110b1f;--surface:#1b1330;--ink:#ece7f8;--muted:#b3a8cf;--line:#32254f;--accent:#b78bfd;--pink:#ff6ac1;--fill:rgba(255,106,193,.12);--hov:rgba(255,106,193,.24);--fillb:#ff6ac1;--onfill:#ff6ac1;--code:#0c0817;--prompt:#b78bfd', label: 'Modo claro' }
+      : { vars: '--bg:#f7f3ff;--surface:#ffffff;--ink:#1b1330;--muted:#4d3f73;--line:#d9cdf5;--accent:#6d28d9;--pink:#be185d;--fill:rgba(190,24,93,.08);--hov:rgba(190,24,93,.16);--fillb:#be185d;--onfill:#be185d;--code:#efe8ff;--prompt:#6d28d9', label: 'Modo oscuro' };
+    const sel = 'background:var(--fill);color:var(--onfill);border-color:var(--fillb);font-weight:500';
+    const topics = [
+      { num: "01", name: "Desarrollo web", label: "DESARROLLO WEB", title: "Desarrollo web", text: "Diseño y desarrollo de aplicaciones web que integran interfaces de usuario, lógica de negocio y gestión de datos. Me interesa construir soluciones mantenibles, escalables y orientadas a las necesidades reales de sus usuarios.", tags: ["Full Stack", "APIs REST", "Arquitectura de software"] },
+      { num: "02", name: "Cloud Computing", label: "CLOUD", title: "Cloud Computing y migración a la nube", text: "Me interesa la modernización de aplicaciones e infraestructuras mediante tecnologías cloud, explorando estrategias de migración, automatización de despliegues y gestión eficiente de recursos tecnológicos.", tags: ["AWS", "Cloud Migration", "Infraestructura como código"] },
+      { num: "03", name: "Ciencia de datos", label: "CIENCIA DE DATOS", title: "Ciencia de datos", text: "Me apasiona comprender lo que hay detrás de los datos: identificar patrones, descubrir relaciones y transformar información en conocimiento mediante técnicas de análisis, visualización y aprendizaje automático.", tags: ["Data Science", "Machine Learning", "Análisis exploratorio", "Visualización de datos"] },
+      { num: "04", name: "Inteligencia artificial", label: "IA", title: "Inteligencia artificial", text: "Me interesa investigar cómo los sistemas inteligentes representan el conocimiento, interpretan el lenguaje y resuelven problemas. Mi curiosidad se centra especialmente en el procesamiento del lenguaje natural, los embeddings, los modelos de lenguaje y las arquitecturas basadas en agentes, desde una perspectiva técnica y responsable.", tags: ["NLP", "Embeddings", "LLMs", "Agentic AI", "Deep Learning"] }
+    ];
+    const tp = topics[s.tab];
+    const tabs = topics.map((x, i) => ({ num: x.num, name: x.name, sub: x.sub, style: i === s.tab ? sel : '', pick: () => this.setState({ tab: i }) }));
+    const goalNames = ['IA', 'datos', 'desarrollo web', 'otro tema'];
+    const goals = goalNames.map((n, i) => ({ name: n.charAt(0).toUpperCase() + n.slice(1), style: i === s.goal ? sel : '', pick: () => this.setState({ goal: i }) }));
+    const goal = goalNames[s.goal];
+    const subject = 'Trabajemos juntos: proyecto de ' + goal;
+    const body = 'Hola Ana Carolina,\n\nVi tu portafolio (an.ipynb) y me gustaría conversar sobre un proyecto de ' + goal + '.\n\nEl proyecto trata de: \n\nSaludos,';
+    const playing = s.phase === 'play';
+    const cells = Array.from({ length: 12 }, (_, i) => ({
+      label: 'Celda ' + (i + 1) + (playing && s.bug === i ? ', hay un bug' : ''),
+      isBug: playing && s.bug === i,
+      hit: () => {
+        const st = this.state;
+        if (st.phase !== 'play') return;
+        if (st.bug === i) {
+          const score = st.score + 1;
+          this.setState({ score, bug: this.rnd(i), log: this.push('fix #' + score + ': bug resuelto en celda ' + (i + 1)) });
+        } else {
+          this.setState({ log: this.push('warn: celda ' + (i + 1) + ' sin bugs') });
+        }
+      }
+    }));
+    let verdict = 'Pulsa iniciar y cierra tantos tickets como puedas.';
+    if (s.phase === 'play') verdict = 'Compilando… ¡atrápalo!';
+    if (s.phase === 'over') verdict = s.score >= 15 ? 'Nivel senior: ' + s.score + ' tickets. Este equipo te contrataría.' : s.score >= 8 ? 'Buen sprint: ' + s.score + ' tickets cerrados.' : 'Sprint terminado con ' + s.score + ' tickets. Otra ronda y mejora.';
+    return {
+      usr: s.usr,
+      chat: [...(s.typing ? [{ id: -1, from: 'bot', text: 'escribiendo...', typing: true }] : []), ...s.msgs.slice().reverse()].map((m) => ({
+        text: m.text,
+        typing: !!m.typing,
+        prefix: m.from === 'me' ? this.state.usr + '@portfolio:~$' : 'dev.bot>',
+        pstyle: 'font-weight:700;color:' + (m.from === 'me' ? 'var(--pink)' : 'var(--accent)'),
+        tstyle: 'color:' + (m.from === 'me' ? 'var(--ink)' : 'var(--muted)') + (m.art ? ';display:block;white-space:pre;font-size:clamp(7px,2.6vw,11px);line-height:1;letter-spacing:0;color:var(--pink);font-family:DejaVu Sans Mono,Menlo,Consolas,monospace' : '')
+      })),
+      quick: (s.lang === 'en' ? ['help', 'stack', 'interests', 'experience', 'education', 'projects', 'availability', 'contact', 'clear'] : ['help', 'stack', 'intereses', 'experiencia', 'formación', 'proyectos', 'disponibilidad', 'contacto', 'clear']).map((l) => ({ label: l, ask: () => this.ask(l) })),
+      draft: s.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      send: (e) => { if (e && e.preventDefault) e.preventDefault(); this.ask(this.state.draft); },
+      expDots: this.dots('car-exp', 'expI', 2), proDots: this.dots('car-pro', 'proI', 3),
+      expPrev: () => this.go('car-exp', Math.max(0, this.state.expI - 1)), expNext: () => this.go('car-exp', Math.min(1, this.state.expI + 1)),
+      proPrev: () => this.go('car-pro', Math.max(0, this.state.proI - 1)), proNext: () => this.go('car-pro', Math.min(2, this.state.proI + 1)),
+      scrollExp: () => this.onScrollCar('car-exp', 'expI', 2), scrollPro: () => this.onScrollCar('car-pro', 'proI', 3),
+      ...(() => {
+        const { N, E, by } = this.graph(); const cur = this.state.sel; const now = this.state.tick || 0; const tm = now / 1000;
+        const near = new Set([cur]); E.forEach(([a, b]) => { if (a === cur) near.add(b); if (b === cur) near.add(a); });
+        const act = (n) => n.col;
+        const techs = N.filter((n) => n.k === 'l');
+        return {
+          sel: by[cur],
+          edges: E.map(([a, b]) => { const on = a === cur || b === cur; return { x1: by[a].x, y1: by[a].y, x2: by[b].x, y2: by[b].y, style: 'stroke:' + (on ? 'var(--pink)' : 'var(--accent)') + ';stroke-opacity:' + (on ? 0.95 : 0.28) + ';stroke-width:' + (on ? 2.5 : 1.5) + ';transition:stroke .25s ease,stroke-opacity .25s ease' }; }),
+          pulses: E.filter(([a, b]) => a === cur || b === cur).flatMap(([a, b], i) => [0, 0.5].map((o) => { const f = (tm * 0.5 + i * 0.23 + o) % 1; const A = by[a], B = by[b]; return { x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f }; })),
+          nodes: N.map((n) => { const on = n.id === cur; const lit = near.has(n.id); return { label: n.label, code: n.code, x: n.x, y: n.y, r: n.r, ro: n.r + (on ? 9 : 5), iy: n.y + (n.r > 20 ? 5 : 4), fs: n.r > 20 ? 14 : 11, ty: n.y + n.r + 20,
+            down: (e) => { const pt = this.svgPt(e); this._drag = n.id; this._off = pt ? { x: n.x - pt.x, y: n.y - pt.y } : { x: 0, y: 0 }; const svg = document.getElementById('graph'); if (svg && svg.setPointerCapture && e.pointerId != null) { try { svg.setPointerCapture(e.pointerId); } catch (x) {} } this.setState({ sel: n.id }); },
+            ring: 'fill:none;stroke:' + act(n) + ';stroke-width:1.5;stroke-opacity:' + (on ? 0.9 : lit ? 0.45 : 0.18) + ';transition:stroke-opacity .25s ease' + (on ? ';stroke-dasharray:4 5' : ''),
+            cs: 'fill:' + (on ? act(n) + '55' : 'var(--surface)') + ';stroke:' + act(n) + ';stroke-width:2.5;filter:' + (on ? 'url(#glow)' : 'none') + ';opacity:' + (lit ? 1 : 0.62) + ';transition:fill .25s ease,opacity .25s ease',
+            ts: 'fill:' + (lit ? 'var(--ink)' : 'var(--muted)') + ';font-weight:' + (on ? 700 : 400) }; }),
+          techChips: techs.map((n) => ({ label: n.label, pick: () => this.setState({ sel: n.id }), style: 'font-size:12px;min-height:30px;padding:0 9px;border-width:1px;' + (n.id === cur ? 'color:' + n.col + ';border-color:' + n.col + ';border-style:solid' : 'border-color:' + n.col + '88') })),
+          gMove: (e) => { if (!this._drag) return; const pt = this.svgPt(e); const n = this.graph().by[this._drag]; if (pt && n) { n.x = Math.max(20, Math.min(540, pt.x + this._off.x)); n.y = Math.max(20, Math.min(420, pt.y + this._off.y)); n.vx = 0; n.vy = 0; } },
+          gUp: () => { this._drag = null; },
+        };
+      })(),
+      illMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * 2); e.currentTarget.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 2); },
+      illLeave: (e) => { e.currentTarget.style.setProperty('--mx', 0); e.currentTarget.style.setProperty('--my', 0); },
+      t, tabs, tab0: false, tabAI: s.tab === 3, tab1: s.tab === 2, tab2: s.tab === 0, tab3: s.tab === 1, tabTitle: tp.title, tabNum: tp.num, tabLabel: tp.label, tabText: tp.text, tabTags: tp.tags,
+      goals, goal, cells, log: s.log, verdict, typed: s.typed,
+      open0: s.open0, open1: s.open1, open2: s.open2,
+      label0: s.open0 ? 'Ver menos' : 'Ver más', label1: s.open1 ? 'Ver menos' : 'Ver más', label2: s.open2 ? 'Ver menos' : 'Ver más',
+      toggle0: () => this.setState({ open0: !this.state.open0 }),
+      toggle1: () => this.setState({ open1: !this.state.open1 }), toggle2: () => this.setState({ open2: !this.state.open2 }),
+      score: s.score, best: s.best, timeText: (s.left / 10).toFixed(1) + ' s',
+      snScore: s.snScore, snBest: s.snBest, snStart: this.snStart, snLabel: s.snPhase === 'play' ? 'Reiniciar' : (s.snPhase === 'over' ? 'Jugar otra vez' : 'Iniciar (Enter)'),
+      snUp: () => this.snDir(0, -1), snDown: () => this.snDir(0, 1), snLeft: () => this.snDir(-1, 0), snRight: () => this.snDir(1, 0),
+      snMsg: s.snPhase === 'over' ? (s.snScore >= 15 ? 'Nivel senior: ' + s.snScore + ' manzanas.' : 'Terminaste con ' + s.snScore + ' manzanas. ¡Otra vez!') : (s.snPhase === 'play' ? 'Come las manzanas rosadas.' : 'Haz clic en el tablero y pulsa Enter.'),
+      memCards: s.mem.map((c, i) => ({ text: (c.open || c.done) ? c.t : '?', label: (c.open || c.done) ? c.t : 'Carta oculta', flip: () => this.memFlip(i), style: 'min-height:54px; border-radius:12px; font:700 14px JetBrains Mono,monospace; cursor:pointer; border:2px solid ' + (c.done ? '#6ee7b7' : (c.open ? 'var(--accent)' : 'var(--line)')) + '; background:' + (c.done ? 'rgba(110,231,183,.12)' : 'var(--surface)') + '; color:' + ((c.open || c.done) ? 'var(--ink)' : 'var(--muted)') })),
+      memInfo: s.mem.every((c) => c.done) ? '¡Listo en ' + s.memMoves + ' intentos!' : 'intentos: ' + s.memMoves,
+      memReset: () => this.setState({ mem: this.memNew(), memSel: [], memMoves: 0, memLock: false }),
+      tttCells: s.ttt.map((v, i) => ({ text: v, label: 'Casilla ' + (i + 1) + (v ? ' ' + v : ''), play: () => this.tttPlay(i), style: 'aspect-ratio:1/1; width:100%; border-radius:14px; font:700 clamp(32px,5vw,56px) JetBrains Mono,monospace; cursor:pointer; padding:0; border:2px solid var(--line); background:var(--surface); color:' + (v === 'X' ? 'var(--accent)' : 'var(--pink)') })),
+      tttMsg: s.tttDone === 'X' ? '¡Ganaste!' : s.tttDone === 'O' ? 'Ganó dev.bot' : s.tttDone === 'D' ? 'Empate' : 'Tu turno',
+      tttReset: () => this.setState({ ttt: Array(9).fill(''), tttDone: '' }),
+      start: this.start, startLabel: s.phase === 'play' ? 'Reiniciar' : (s.phase === 'over' ? 'Jugar otra vez' : 'Iniciar'),
+      langLabel: s.lang === 'es' ? 'EN' : 'ES',
+      toggleLang: () => {
+        const lang = this.state.lang === 'es' ? 'en' : 'es';
+        const ph = lang === 'en' ? 'Full Stack Developer | Management Information Systems (MIS)' : 'Desarrolladora Full Stack | Administración de Sistemas Informáticos';
+        this._phrases = [ph]; this._pi = 0; this._ci = Math.min(this._ci, ph.length);
+        this.setState({ lang, ...(this._typeTimer ? {} : { typed: ph }) });
+        setTimeout(() => { this._applyLang(); this.snDraw(); }, 30);
+      },
+      toggleTheme: () => this.setState({ dark: !this.state.dark })
+    };
+  }
+}
+</script>
+</body>
+</html>
