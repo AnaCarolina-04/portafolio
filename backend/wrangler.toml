@@ -1,4 +1,0 @@
-name = "portafolio-agente"
-main = "worker.js"
-compatibility_date = "2026-01-01"
-# La clave se guarda como secreto: npx wrangler secret put ANTHROPIC_API_KEY

@@ -11,9 +11,9 @@ Presenta mi perfil, mis áreas de interés, mis proyectos y un mapa interactivo 
 ## Frontend y backend
 
 - **Frontend:** sitio estático en HTML, CSS y JavaScript, publicado con GitHub Pages.
-- **Backend (`backend/`):** una función serverless en Cloudflare Workers que da respuestas al agente de la terminal con Claude. Guarda la clave de la API como secreto, solo acepta peticiones desde este sitio, limita el uso por visitante y responde únicamente con información de mi perfil.
+- **Backend (`backend/`):** servidor en Node.js, sin dependencias y sin nube por ahora, que atiende la terminal con una API (`/api/chat`) con límite de uso por visitante. Si se define una clave de Anthropic, también responde preguntas libres con Claude usando solo la información del perfil.
 
-Mientras el backend no esté desplegado, la terminal responde con comandos predefinidos (`help`, `stack`, `proyectos`, `contacto`…).
+En GitHub Pages no hay servidor, así que allí la terminal responde con los comandos integrados en la página.
 
 ## Contacto
 
