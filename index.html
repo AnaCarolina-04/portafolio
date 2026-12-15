@@ -550,6 +550,7 @@ class Component extends DCLogic {
     if (has('snake', 'juego', 'game')) return 'Más abajo hay unos minijuegos: Snake y tres en raya.';
     return 'Comando no reconocido: ' + text + '\nEscribe help para ver los comandos disponibles.';
   }
+  agentUrl = ''; // URL del backend del agente (ver backend/); vacío = solo comandos
   ask = (text) => {
     const t = (text || '').trim();
     if (!t || this.state.typing) return;
@@ -557,7 +558,12 @@ class Component extends DCLogic {
     const id = Date.now();
     this.setState({ msgs: [...this.state.msgs, { id, from: 'me', text: t }].slice(-30), draft: '', typing: true });
     this._rt = setTimeout(() => {
-      this.setState({ msgs: [...this.state.msgs, { id: id + 1, from: 'bot', text: this.answer(t) }].slice(-30), typing: false });
+      const reply = this.answer(t);
+      const push = (text) => this.setState({ msgs: [...this.state.msgs, { id: id + 1, from: 'bot', text }].slice(-30), typing: false });
+      if (this.agentUrl && reply.startsWith('Comando no reconocido')) {
+        fetch(this.agentUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: t }) })
+          .then((r) => r.json()).then((d) => push(d.reply || reply)).catch(() => push(reply));
+      } else push(reply);
     }, 650);
   };
   step(id) { const el = document.getElementById(id); const f = el && el.firstElementChild; return { el, w: (f ? f.getBoundingClientRect().width : 0) + 18 }; }
