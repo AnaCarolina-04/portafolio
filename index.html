@@ -89,6 +89,7 @@ img,svg,canvas,video{max-width:100%}
   #top .hero{min-height:0!important;padding-top:12px!important;gap:22px!important}
   .gx{min-height:0}
 }
+@media (min-width:601px) and (max-width:900px){.pcard{max-width:380px!important}}
 @media (max-width:760px){
   .topbar>div{flex-wrap:nowrap!important;gap:10px!important}
   .topbar nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
@@ -98,7 +99,10 @@ img,svg,canvas,video{max-width:100%}
 }
 @media (max-width:600px){
   #top{gap:18px!important}
-  .pcard{max-width:270px!important}
+  .pcard{max-width:100%!important;margin:0!important}
+  .pcard img{aspect-ratio:4/3!important;object-position:72% 30%!important}
+  .pcard .pimg{padding:10px 10px 2px!important}
+  .pcard .pinfo{font-size:12px!important;line-height:1.7!important;padding:8px 14px 14px!important}
   .glg{position:static!important;padding:10px 12px 0;gap:4px 12px!important;font-size:11px!important}
   #graph text[font-size="11.5"]{font-size:12.5px}
   .gx aside{border-left:0!important;border-top:2px solid var(--line);padding:14px!important;gap:8px!important}
@@ -199,10 +203,10 @@ img,svg,canvas,video{max-width:100%}
           <span style="width:9px; height:9px; border-radius:50%; background:#ff6ac1"></span><span style="width:9px; height:9px; border-radius:50%; background:#b78bfd"></span><span style="width:9px; height:9px; border-radius:50%; background:var(--line)"></span>
           <span style="margin-left:6px">perfil.jpg</span>
         </div>
-        <div style="padding:14px 14px 6px">
+        <div class="pimg" style="padding:14px 14px 6px">
           <img src="foto.jpg" alt="Foto de perfil de Ana Carolina Henao" style="display:block; width:100%; aspect-ratio:1/1; object-fit:cover; object-position:72% 40%; border-radius:12px">
         </div>
-        <div class="mono" style="padding:10px 16px 16px; font-size:13px; line-height:1.9; color:var(--muted)">
+        <div class="mono pinfo" style="padding:10px 16px 16px; font-size:13px; line-height:1.9; color:var(--muted)">
           <div>archivo: <span style="color:var(--ink)">perfil.jpg</span></div>
           <div>estado: <span style="color:var(--pink)"><span class="pulse"></span>disponible para nuevos proyectos</span></div>
           <div>ubicación: <span style="color:var(--ink)">Manizales, Colombia</span></div>
